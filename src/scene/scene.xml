@@ -1,0 +1,35 @@
+<mujoco model="ViperX 300S peg insertion">
+  <include file="trossen_vx300s/vx300s.xml"/>
+  <compiler meshdir="trossen_vx300s/assets" texturedir="trossen_vx300s/assets"/>
+  <!-- Ten physics steps per 50 Hz control interval. Keep the arm model's elliptic cone. -->
+  <option timestep="0.002" solver="Newton" iterations="100" tolerance="1e-9"/>
+  <visual>
+    <global azimuth="135" elevation="-25" offwidth="640" offheight="480"/>
+  </visual>
+
+  <default>
+    <!-- Priority gives fixture and table friction precedence over the peg, and the peg over finger pads. -->
+    <default class="task_marker">
+      <site size="0.001" rgba="0 0 0 0" group="5"/>
+    </default>
+  </default>
+
+  <include file="fixture.xml"/>
+
+  <worldbody>
+    <light name="key" pos="0.6 0 1.03923" dir="-0.5 0 -0.8660254" directional="true" diffuse="0.8 0.8 0.8"/>
+    <geom name="table" type="box" pos="0.25 0 -0.025" size="0.5 0.4 0.025"
+          priority="2" condim="3" friction="0.4 0.005 0.0001" rgba="0.69 0.65 0.57 1"/>
+
+    <body name="peg" pos="0.300 -0.150 0.025">
+      <freejoint name="peg_free"/>
+      <geom name="peg" type="cylinder" size="0.010 0.025" density="1240" priority="1"
+            condim="3" friction="0.8 0.005 0.0001" solref="0.02 1" solimp="0.9 0.95 0.001 0.5 2"
+            rgba="0.92 0.5 0.15 1"/>
+      <site name="peg_tip" pos="0 0 -0.025" class="task_marker"/>
+    </body>
+
+    <camera name="front" pos="0.750 0 0.420" xyaxes="-0.14479918 0.989461064 0 -0.385889815 -0.05647168 0.414366987"
+            resolution="640 480" fovy="55.413687240"/>
+  </worldbody>
+</mujoco>

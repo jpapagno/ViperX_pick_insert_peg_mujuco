@@ -1,0 +1,39 @@
+services:
+  mujoco-dev:
+    build: .
+    container_name: mujoco_sim
+    volumes:
+      - ./src:/workspace/src
+    ports:
+      - "127.0.0.1:6080:6080"
+    # Xvfb display locks and sockets must be cleared on each container start.
+    tmpfs:
+      - /tmp:mode=1777
+    init: true
+    command:
+      - bash
+      - -ec
+      - |
+        Xvfb :99 -screen 0 1280x800x24 -nolisten tcp &
+        for attempt in {1..50}; do
+          if xdpyinfo >/dev/null 2>&1; then break; fi
+          sleep 0.1
+        done
+        xdpyinfo >/dev/null
+        x11vnc -display :99 -localhost -rfbport 5900 -forever -shared -nopw &
+        websockify --web=/usr/share/novnc 6080 127.0.0.1:5900 &
+        exec bash
+    environment:
+      - DISPLAY=:99
+      - MUJOCO_GL=egl
+      - NVIDIA_DRIVER_CAPABILITIES=all
+    volumes_from: []
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    stdin_open: true
+    tty: true
