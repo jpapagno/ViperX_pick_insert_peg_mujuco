@@ -1,0 +1,361 @@
+Take-home assignment: Robotics Simulation Engineer
+Overview
+Build a simulation of a pick, select and insert task for a ViperX 300 S arm (six arm joints plus a parallel
+gripper). The robot picks up a peg standing on the table, carries it to a fixture with three holes, and inserts it into
+the hole named in the instruction without pushing harder than the real arm should. You generate demonstrations
+in sim, fine-tune a pretrained vision-language-action (VLA) model, make the learned system handle the contactrich part, calibrate your arm model against real recordings of this arm, and measure how robust the result is.
+Everything happens in simulation. We care more about your reasoning and judgment than your final success
+rate.
+
+Ground rules
+•
+
+Time-box: submit within 4 days. Stop after 4 days and write down in detail what you would do next. If
+you run short, the order of priority is Parts 1, 2, 3, 6, 4, 5, 7.
+
+•
+
+Engine: your choice (MuJoCo / MJX / MuJoCo Warp, Isaac Sim / Isaac Lab, Genesis, Drake or other).
+Justify the choice.
+
+•
+
+Model: SmolVLA, starting from the lerobot/smolvla_base checkpoint on Hugging Face at revision
+d9f33c94a60fb382c90dea2164c96845bd955e28 (about 450M parameters). It was pretrained on a
+different, smaller arm, so you must adapt it to this arm’s state and action space; justify how. Other
+pretrained VLAs are allowed if they fit the compute budget; justify the choice.
+
+•
+
+Compute: everything must train and run on a single 8 GB GPU. Report the GPU-hours spent on each
+stage; all training together (VLA and any RL) must stay under 12 GPU-hours.
+
+•
+
+AI coding tools: allowed. Include your agent logs or chat history in the submission. You will be asked to
+explain and change your code live in the follow-up interview.
+
+Specs to start with
+Arm
+•
+
+Model: trossen_vx300s from MuJoCo Menagerie (BSD-3-Clause). Record the commit you used. If you
+use another engine, convert this model and show that the kinematics match. Keep its joint limits; the
+actuator settings are yours to calibrate in Part 7, but report both the original and calibrated values.
+
+•
+
+Mounting: the arm’s base frame is at the world origin on the table top (z = 0), with +x pointing forward
+from the arm and +y to the arm’s left.
+
+•
+
+Tool point (TCP): the point midway between the two fingertips when the gripper is closed on a 20 mm
+object. Grip: a fully closed command must squeeze a 20 mm object with 12 N. The model’s default
+gripper gain squeezes far less than that, so set it, and show in Part 1 that a held peg moves less than 1
+mm in the fingers under a 15 N push along its axis held for 2 s.
+
+Scene
+•
+
+Fixture: a 150 × 50 × 30 mm block fixed to the table, centred at x = 380 mm, y = 0, long side along y.
+Three vertical blind holes in its top face, 25 mm deep, no chamfer, centred at y = +45 mm (left), 0
+(middle) and −45 mm (right). Hole diameter = 20 mm + 2 × radial clearance. Default radial clearances:
+left 1.0 mm, middle 0.5 mm, right 0.25 mm.
+
+•
+
+Peg: cylinder, 20 mm diameter × 50 mm long, flat ends, no chamfer, PLA (density 1,240 kg/m³, about 20
+g).
+
+•
+
+Start state: the peg stands upright on the table, centred at x = 300 mm, y = −150 mm. The arm starts at
+its home pose with the gripper open.
+
+•
+
+Friction: peg–fixture 0.5, peg–finger 0.8, peg–table 0.4. Choose and justify the rest.
+
+•
+
+Force limit: the peak normal force between peg and fixture must stay at or below 15 N for the whole
+episode. A higher force fails the episode, even if the peg goes in.
+
+•
+
+Success: the peg tip is at least 20 mm below the opening of the named hole within 30 s, without
+breaking the force limit. A peg in the wrong hole is a failure.
+1
+
+Observations and actions
+•
+
+Control rate: 50 Hz; each action is held until the next one. The sim timestep is your choice.
+
+•
+
+observation.state: 7 × float32. waist, shoulder, elbow, forearm_roll, wrist_angle,
+wrist_rotate in radians (0 = the model’s joint zero), then gripper on a 0–1 scale (0 = fingers fully
+
+closed, 1 = fully open, linear in finger travel).
+•
+
+action: the same 7 values and units, as absolute position targets.
+
+•
+
+observation.images.wrist and observation.images.front: uint8 RGB, 480 × 640 × 3.
+
+•
+
+Task string: one of “Insert the peg into the left hole.”, “… middle hole.” or “… right hole.” The hidden
+evaluation also uses reworded instructions that mean the same thing, for example “Put the peg in the
+hole on the right.”
+
+Cameras
+•
+
+Wrist: rigidly attached to the gripper, 100 mm behind and 70 mm above the TCP in the gripper’s frame
+(x along the pointing direction, z up when the gripper is level), aimed at the TCP. 640 × 480; fx = fy =
+320 px, cx = 320, cy = 240 (90° horizontal field of view); no distortion.
+
+•
+
+Front: fixed at (750, 0, 420) mm, facing the robot and aimed at (340, −60, 30) mm, with no roll (image
+horizontal parallel to the table). 640 × 480; fx = fy = 457 px, cx = 320, cy = 240 (70° horizontal field of
+view); no distortion.
+
+Variations file
+evaluate.py takes a YAML file containing a list of named variations. Any field left out takes its default. Any
+number may also be given as a range [min, max]; a range is sampled again for every episode from that
+
+episode’s seed, so episodes within one variation differ.
+Field
+target_hole
+task_string
+radial_clearance_mm
+fixture_pose
+peg_start
+peg_hole_friction
+peg_finger_friction
+peg_mass_scale
+action_latency_ms
+actuator
+lighting
+
+textures
+camera_offset
+
+distractors
+seed
+
+Meaning and units
+left, middle, right or random
+Instruction text; overrides the standard
+one
+{left, middle, right}: radial gap
+per hole, mm
+{x_mm, y_mm, yaw_deg}: shift and
+rotation of the fixture from nominal
+{x_mm, y_mm}: shift of the peg’s start
+position
+Friction coefficient between peg and
+fixture
+Friction coefficient between peg and
+fingers
+Multiplier on the peg’s mass
+Delay between act() returning and the
+action being applied
+original or calibrated (Part 7)
+{intensity, azimuth_deg,
+elevation_deg, color_temp_K};
+intensity 1 = your default
+{table, peg, fixture}: image file
+paths, or default
+{wrist, front}, each {pos_mm:
+[x, y, z], rot_deg: [roll,
+pitch, yaw]} in the camera’s own
+frame
+List of {mesh: path, pos_mm: [x,
+y]} placed on the table
+Base random seed for the variation
+
+Default
+random
+standard
+1.0, 0.5, 0.25
+0, 0, 0
+0, 0
+0.5
+0.8
+1.0
+0
+calibrated
+1, 0, 60, 5500
+
+default
+all 0
+
+none
+0
+
+Scripted demonstrator (write it yourself)
+Implement this algorithm. It may read the true peg and hole poses from the sim, which is fine for generating
+demonstrations. Use IK on the arm model to turn TCP targets into joint targets, keeping the gripper pointing
+straight down during the grasp and the insertion. Speeds are TCP speeds.
+2
+
+1.
+
+Approach: move to 60 mm above the peg’s top, at up to 150 mm/s.
+
+2.
+
+Grasp: descend until the fingers are 15 mm below the peg’s top, at 30 mm/s. Close the gripper and wait
+0.5 s.
+
+3.
+
+Lift and carry: lift 80 mm, then move until the peg axis is over the named hole, with the peg tip 15 mm
+above the opening, at up to 150 mm/s. The peg is round, so the fixture’s yaw does not matter; keep the
+gripper pointing down. Settle for 0.3 s.
+
+4.
+
+Descend: move down at 10 mm/s.
+
+5.
+
+Search: if the tip makes less than 0.5 mm of downward progress in 0.3 s before entering the hole, it is
+resting on the rim. Run an Archimedean spiral in the horizontal plane (0.5 mm pitch per turn, out to 3
+mm radius, 5 mm/s along the path) while commanding the tip 2 mm below its current height. Stop the
+spiral when the tip drops 2 mm below the opening.
+
+6.
+
+Insert: move down at 10 mm/s to 22 mm below the opening, then stop. Give up after 30 s.
+
+Expect it to struggle at the tighter holes, and to break the 15 N limit sometimes. Report its success rate per hole
+and its peak forces. You may change it (for example, add a force guard); if you do, explain what you changed
+and why.
+
+Tasks
+Part 1 · Build the sim
+Model the arm, fixture, peg and both cameras per the specs. In your report, justify your timestep and solver
+settings, contact parameters, collision representation (primitives, meshes or convex decomposition), how you
+measure the contact force used for the 15 N limit, and your rendering setup.
+
+Part 2 · Generate data
+Use the demonstrator to generate demonstrations with rendered images and all three instructions. Apply domain
+randomization over physics (friction, mass, peg start, fixture pose, actuator parameters) and visuals (lighting,
+textures, camera pose, distractors). Decide how many episodes to generate, whether to keep failed or over-force
+ones, and how to vary the instruction wording; justify your choices and ranges.
+
+Part 3 · Fine-tune the VLA
+Fine-tune the pretrained VLA on your demonstrations. Justify how you adapt it to this arm’s 7-value state and
+action, your fine-tuning strategy (full or parameter-efficient, what you freeze), action chunking and training
+settings. Report success per hole for the demonstrator and the fine-tuned VLA, and show that the VLA actually
+follows the instruction: for the same scene, does it go to the hole you name?
+
+Part 4 · Make insertion work within the force limit
+Chunked VLA actions are poor at contact-rich insertion, and the right-hand hole is tighter than the demonstrator
+handles reliably. Improve success and peak force with a learned addition to the VLA: for example a residual
+policy trained with RL, or a second fine-tuning stage on targeted data. Rules for the final system:
+•
+
+The VLA produces an action at every step of every episode. No hand-off to a scripted controller and no
+separate perception module that replaces the VLA’s job.
+
+•
+
+A residual may add a correction to the VLA’s action of at most 0.03 rad per arm joint per step, and may
+not change the gripper command.
+
+•
+
+The residual may use any observation, including joint-error-based force estimates, but not privileged sim
+state.
+
+Report the VLA alone and the final system side by side.
+
+Part 5 · Language generalization
+Evaluate with instructions the model never saw in training (reworded, other word order, synonyms). Report how
+success and wrong-hole rates change, and what you did, if anything, to make the model robust to wording.
+
+3
+
+Part 6 · Stress-test
+Evaluate across physics variations (clearance, friction, peg mass, peg start, fixture pose, latency, original vs
+calibrated actuators) and visual variations (lighting, textures, camera pose, distractors). Use ranges, not single
+values, and at least 20 episodes per variation. Report success per variation, peak-force distributions, and a
+taxonomy of failure modes with examples. Explain how your failure classifier decides between modes.
+
+Part 7 · Calibrate against the real arm
+The public dataset lerobot/aloha_static_candy contains 50 real episodes recorded at 50 Hz on the two
+ViperX 300 6-DoF follower arms of an ALOHA setup, with commanded actions and measured joint states (MIT
+license). Use one arm’s recordings to calibrate your sim’s actuator model:
+1.
+
+Work out how the dataset’s joint and gripper conventions map to your model’s. They may not match
+ours, and the real arm may differ slightly from the Menagerie model; note any differences you find.
+
+2.
+
+Replay the recorded actions in your sim with the arm alone (no objects) and compare the simulated joint
+trajectories with the recorded ones.
+
+3.
+
+Fit the actuator and joint parameters you think matter (for example gains, damping, armature, friction
+loss, gripper dynamics) on some episodes and test on others. Report per-joint tracking error before and
+after, on the held-out episodes.
+
+4.
+
+Re-run your final system with the original and the calibrated actuators. Does calibration change your
+results, and what does that tell you about deploying on a real arm?
+
+Say what this data cannot tell you about the arm (for example contact behaviour or load) and how you would
+measure it.
+
+Report and video
+Maximum 3 pages plus a video of up to 2 minutes. Cover what your sim models faithfully, what it does not, what
+you expect to break first on a real arm with real cameras and why, and what you would do with another week.
+
+Submission interface
+Your submission must build and run inside a Docker container with GPU support (Dockerfile provided by you),
+include model weights or a download script, include your contact, randomization and calibrated actuator settings
+in sim_params.yaml, include your agent logs, and expose these entry points:
+Entry point
+policy.py: class Policy with
+reset() and act(obs)
+evaluate.py --variations
+<yaml> --episodes N --policy
+P, where P is demonstrator, vla or
+final
+
+Input
+Observation dict as specified above
+(state, both images, task string)
+Variations file in the format above
+
+calibrate.py --episodes <list>
+
+Episode indices from the real dataset
+
+Output
+Action: 7 floats as specified above
+JSON with one record per episode:
+variation, seed, sampled values, target
+hole, hole entered, success,
+insertion_depth_mm, insertion_time_s,
+peak_contact_force_N, failure_mode;
+one saved frame per variation from each
+camera
+Per-joint tracking error with original and
+calibrated actuators
+
+4
+
+

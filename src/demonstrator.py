@@ -33,8 +33,17 @@ SPIRAL_SPEED = 0.005
 SPIRAL_PRESS_DEPTH = 0.002
 SPIRAL_FORCE_TARGET_N = 4.0
 SPIRAL_FORCE_RESUME_N = 2.0
+SPIRAL_PROBE_FORCE_N = 3.0
+SPIRAL_UNLOADED_FORCE_N = 0.5
+SPIRAL_HARD_FORCE_N = 15.0
+SPIRAL_PRESS_LEAD = 0.0005
+SPIRAL_RETRACT_MIN = 0.0002
+SPIRAL_RETRACT_MAX = 0.005
+SPIRAL_PROBE_SPACING = 0.00025
 EPISODE_TIMEOUT = 30.0
-
+DEFAULT_ROTATION = mink.SO3.from_rpy_radians(
+    0.0, math.pi / 2, 0.0
+)
 
 class _TrialTerminated(Exception):
     """Stop the trial after recording the phase's observations."""
@@ -44,6 +53,10 @@ def execute_trial(env: Environment, target_hole: str = "left") -> list[dict]:
     """Reset the scene and return observations from the trial's motion phases."""
     if target_hole not in TARGET_HOLES:
         raise ValueError(f"Unknown hole {target_hole!r}. Choose from {TARGET_HOLES}.")
+    if target_hole == 'right':
+        from right_demonstrator import execute_right_trial
+
+        return execute_right_trial(env)
     env.reset()
     observations = []
 
@@ -55,10 +68,9 @@ def execute_trial(env: Environment, target_hole: str = "left") -> list[dict]:
     try:
         action(move_to_peg)
         action(close_gripper)
-        grasp_rotation = tcp_rotation(env)
-        action(lambda env: lift_peg(env, grasp_rotation))
+        action(lambda env: lift_peg(env, DEFAULT_ROTATION))
         carry_correction = np.zeros(3)
-        action(lambda env: move_to_hole(env, target_hole, grasp_rotation, correction=carry_correction))
+        action(lambda env: move_to_hole(env, target_hole, DEFAULT_ROTATION, correction=carry_correction))
         if not carry_target_reached(env, pre_insert_tip(env, target_hole)):
             print("Peg tip did not reach the pre-insertion waypoint.")
             return observations
@@ -90,8 +102,9 @@ def move_to_peg(env: Environment) -> list[dict]:
     if should_stop(env):
         return observations
 
+    # move down onto the peg
     peg_top = peg.xpos + half_height * peg.xmat.reshape(3, 3)[:, 2]
-    grasp_position = peg_top - np.array([0.0, 0.0, 0.015])
+    grasp_position = peg_top - np.array([0.0, 0.0, 0.005])
     observations.extend(
         move_to_pose(
             env,
@@ -145,14 +158,33 @@ def tcp_target_for_tip(env: Environment, tip: np.ndarray, rotation: mink.SO3) ->
     local_offset = tcp_rotation(env).inverse().apply(peg_tip(env) - tcp.xpos)
     return tip - rotation.apply(local_offset)
 
-
-def step_to_peg_tip(env: Environment, tip: np.ndarray, rotation: mink.SO3) -> dict:
+def step_to_peg_tip(env, tip, rotation):
     target = mink.SE3.from_rotation_and_translation(
-        rotation=rotation, translation=tcp_target_for_tip(env, tip, rotation)
+        rotation=rotation,
+        translation=tcp_target_for_tip(env, tip, rotation)
     )
-    arm_targets = compute_ik(env.model, env.data.qpos, target, site_name="tcp")
-    return env.step(np.append(arm_targets, env.gripper_target))
 
+    arm_targets = compute_ik(
+        env.model, env.data.qpos, target, site_name="tcp"
+    )
+
+    current_joints = np.array([
+        env.data.joint(name).qpos[0]
+        for name in ARM_JOINTS
+    ])
+
+    previous_targets = np.array([
+        env.data.actuator(name).ctrl[0]
+        for name in ARM_JOINTS
+    ])
+
+    print("Joint position error (deg):",
+          np.rad2deg(arm_targets - current_joints).round(3))
+
+    print("Command change (deg):",
+          np.rad2deg(arm_targets - previous_targets).round(3))
+
+    return env.step(np.append(arm_targets, env.gripper_target))
 
 def pre_insert_tip(env: Environment, target_hole: str) -> np.ndarray:
     target = hole_position(env, target_hole)
@@ -293,6 +325,22 @@ def insert_in_hole(
             break
         tip = peg_tip(env)
         depths.append(hole[2] - tip[2])
+        # Release the peg once it is 15 mm inside.
+        if depths[-1] >= 0.015 and not env.force_limit_exceeded:
+            print("Releasing peg.")
+            observations.extend(open_gripper(env))
+
+            # Measure depth after opening the gripper.
+            final_depth = hole[2] - peg_tip(env)[2]
+            print(f"Final depth: {final_depth * 1000:.2f} mm")
+            break
+        
+        # print(
+        #     f"Peg tip: {tip.round(5)} | "
+        #     f"Hole: {hole.round(5)} | "
+        #     f"Depth: {depths[-1] * 1000:.2f} mm | "
+        #     f"Force: {env.interval_peak_contact_force_n:.2f} N"
+        # )
         if (
             len(depths) == depths.maxlen
             and depths[-1] < SPIRAL_PRESS_DEPTH
@@ -331,69 +379,112 @@ def try_spiral_if_not_in_hole(
         print("Spiral skipped: peg tip is too far from the selected hole.")
         return []
 
-    if correction is None:
-        correction = np.zeros(3)
     rotation = tcp_rotation(env)
     scale = SPIRAL_PITCH / (2 * math.pi)
     max_theta = SPIRAL_RADIUS / scale
     max_distance = spiral_arc_length(max_theta, scale)
-    distance_per_step = SPIRAL_SPEED * env.control_dt
-    vertical_step = INSERT_SPEED * env.control_dt
-    command_height = center[2]
-    command_xy = center[:2].copy()
+    dt = env.control_dt
+    press_step = CONTACT_INSERT_SPEED * dt
+    retract_step = INSERT_SPEED * dt
+    lateral_step = SPIRAL_SPEED * dt
+    stall_steps = math.ceil(STALL_DURATION / dt)
+    # Seed the command from the measured pose. Carry correction is only used
+    # before the search, so it cannot displace the first probe or its center.
+    command = center.copy()
+    waypoint = center[:2].copy()
     distance = 0.0
-    unloading = env.interval_peak_contact_force_n >= SPIRAL_FORCE_TARGET_N
+
+    phase = "retract"
+    retract_start = center[2]
+    retract_limit = center[2] + SPIRAL_RETRACT_MAX
+    advance_waypoint = False
+
+    heights = deque(maxlen=stall_steps + 1)
     observations = []
-    print("Starting spiral search.")
+    print("Starting discrete spiral search.")
+
     while not should_stop(env):
         force = env.interval_peak_contact_force_n
-        unloading = force >= (SPIRAL_FORCE_RESUME_N if unloading else SPIRAL_FORCE_TARGET_N)
-        # Invert the arc length so each control interval covers the same distance.
-        low, high = 0.0, max_theta
-        for _ in range(24):
-            theta = (low + high) / 2
-            if spiral_arc_length(theta, scale) < distance:
-                low = theta
-            else:
-                high = theta
-        theta = (low + high) / 2
-        radius = scale * theta
-        desired_xy = center[:2] + radius * np.array([math.cos(theta), math.sin(theta)])
-        desired_xy += correction[:2]
-        lateral_delta = desired_xy - command_xy
-        lateral_distance = np.linalg.norm(lateral_delta)
-        tip = peg_tip(env)
-        if unloading:
-            desired_height = max(tip[2] + SPIRAL_PRESS_DEPTH, command_height)
-        else:
-            desired_height = tip[2] - SPIRAL_PRESS_DEPTH
-            command_xy += lateral_delta / max(1.0, lateral_distance / distance_per_step)
-        command_height += float(np.clip(
-            desired_height - command_height, -vertical_step, vertical_step
-        ))
-        target = np.array([*command_xy, command_height])
-        observations.append(step_to_peg_tip(env, target, rotation))
-        if env.force_limit_exceeded:
-            print(f"Force limit exceeded during spiral at radius {1000 * radius:.2f} mm.")
+        if not math.isfinite(force) or force >= SPIRAL_HARD_FORCE_N:
+            print("Spiral stopped at its hard force guard.")
             break
         tip = peg_tip(env)
-        if (
-            env.interval_peak_contact_force_n < SPIRAL_FORCE_RESUME_N
-            and hole[2] - tip[2] >= SPIRAL_PRESS_DEPTH
-            and tip_near_hole_axis(env, tip, hole)
-        ):
-            print("Spiral found an entry. Resuming descent.")
-            observations.extend(
-                insert_in_hole(
-                    env, target_hole, correction=correction, entry_command=target, rotation=rotation
+
+        if phase == "press":
+            if (
+                force < SPIRAL_PROBE_FORCE_N
+                and hole[2] - tip[2] >= SPIRAL_PRESS_DEPTH
+                and tip_near_hole_axis(env, tip, hole)
+            ):
+                print("Spiral found an entry. Resuming descent.")
+                observations.extend(
+                    insert_in_hole(env, target_hole, entry_command=command, rotation=rotation)
                 )
-            )
-            break
-        if not unloading and lateral_distance <= distance_per_step:
-            if distance >= max_distance:
-                print("Spiral reached its maximum search radius.")
                 break
-            distance = min(distance + distance_per_step, max_distance)
+            heights.append(tip[2])
+            stalled = len(heights) == heights.maxlen and heights[0] - heights[-1] < STALL_DISTANCE
+            if force >= SPIRAL_PROBE_FORCE_N or stalled:
+                phase = "retract"
+                retract_start = tip[2]
+                retract_limit = max(tip[2], command[2]) + SPIRAL_RETRACT_MAX
+                advance_waypoint = True
+            else:
+                command[2] -= min(press_step, max(0.0, command[2] - tip[2] + SPIRAL_PRESS_LEAD))
+
+        if phase == "move" and force >= SPIRAL_UNLOADED_FORCE_N:
+            phase = "retract"
+            retract_start = tip[2]
+            retract_limit = max(tip[2], command[2]) + SPIRAL_RETRACT_MAX
+            advance_waypoint = False
+
+        if phase == "retract":
+            if force < SPIRAL_UNLOADED_FORCE_N and tip[2] >= retract_start + SPIRAL_RETRACT_MIN:
+                if advance_waypoint:
+                    if distance >= max_distance:
+                        print("Spiral reached its maximum search radius.")
+                        break
+                    distance = min(distance + SPIRAL_PROBE_SPACING, max_distance)
+                    low, high = 0.0, max_theta
+                    for _ in range(24):
+                        theta = (low + high) / 2
+                        if spiral_arc_length(theta, scale) < distance:
+                            low = theta
+                        else:
+                            high = theta
+                    theta = (low + high) / 2
+                    waypoint = center[:2] + scale * theta * np.array([math.cos(theta), math.sin(theta)])
+                phase = "move"
+            elif command[2] < retract_limit:
+                command[2] = min(command[2] + retract_step, retract_limit)
+
+        if phase == "move":
+            delta = waypoint - command[:2]
+            remaining = np.linalg.norm(delta)
+            if remaining > lateral_step:
+                command[:2] += delta * (lateral_step / remaining)
+            elif remaining > 0.0:
+                command[:2] = waypoint
+            elif np.linalg.norm(waypoint - tip[:2]) <= SPIRAL_PROBE_SPACING / 2:
+                phase = "press"
+                heights.clear()
+        print(
+            f"Phase: {phase} | "
+            f"Force before: {env.interval_peak_contact_force_n:.2f} N | "
+            f"Command offset (mm): "
+            f"{((command - peg_tip(env)) * 1000).round(3)}"
+        )
+
+        observations.append(
+            step_to_peg_tip(env, command.copy(), rotation)
+        )
+
+        print(
+            f"Force after: {env.interval_peak_contact_force_n:.2f} N"
+        )
+
+        if env.force_limit_exceeded:
+            print("Force limit exceeded during spiral search.")
+            break
     return observations
 
 

@@ -424,7 +424,12 @@
       <geom class="fixture_wall" mesh="fixture_right_61_0"/>
       <geom class="fixture_wall" mesh="fixture_right_62_0"/>
       <geom class="fixture_wall" mesh="fixture_right_63_0"/>
-      <site name="hole_left" pos="0 0.045 0.03" class="task_marker"/>
+      <!-- <site name="hole_left" pos="0 0.045 0.03" class="task_marker"/> -->
+      <site name="hole_left"
+      pos="0 0.045 0.03"
+      size="0.002"
+      rgba="0 1 0 1"
+      class="task_marker"/>
       <site name="hole_middle" pos="0 0 0.03" class="task_marker"/>
       <site name="hole_right" pos="0 -0.045 0.03" class="task_marker"/>
     </body>
