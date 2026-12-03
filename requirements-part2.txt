@@ -1,5 +1,0 @@
--r requirements.txt
-mujoco==4.1.0
-mink==1.4.0
-lerobot==0.4.4
-filelock

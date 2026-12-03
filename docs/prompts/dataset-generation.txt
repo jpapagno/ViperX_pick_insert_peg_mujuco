@@ -1,0 +1,567 @@
+# Goal: Complete Part 2 — Demonstration Generation and Domain Randomization
+
+Implement Part 2 of the Robotics Simulation Engineer assignment using our existing MuJoCo ViperX 300S simulation and feedback-based scripted demonstrator.
+
+Read the assignment PDF and inspect the current repository before making any changes. Understand the existing architecture, particularly the environment, demonstrator, IK, fixture generation, robot configuration and evaluation logic.
+
+Follow the plan below. Do not unnecessarily restructure working code or change previously validated physics parameters.
+
+## 1. Dataset objectives
+
+Generate an initial dataset of **300 successful, force-compliant demonstrations**, balanced equally across the three target holes.
+
+Use the following distribution:
+
+| Randomization category | Left | Middle | Right | Total |
+|---|---:|---:|---:|---:|
+| Nominal | 10 | 10 | 10 | 30 |
+| Physics only | 20 | 20 | 20 | 60 |
+| Visuals only | 20 | 20 | 20 | 60 |
+| Combined physics and visuals | 50 | 50 | 50 | 150 |
+| Total | 100 | 100 | 100 | 300 |
+
+Implement the generation pipeline so that the number of episodes is configurable and additional demonstrations can be generated later without regenerating existing data.
+
+Use these cumulative milestones:
+
+- 30 episodes: Validate the complete data generation and export pipeline.
+- 150 episodes: Minimum viable training dataset.
+- 300 episodes: Initial complete training dataset.
+- 600 episodes: Optional future expansion, not part of the current generation target.
+
+Do not start VLA training as part of this task.
+
+## 2. Randomization architecture
+
+Create a dedicated `randomization.py` module, or extend an existing equivalent module if one exists.
+
+Keep randomization separate from the demonstrator and IK implementation.
+
+Requirements:
+
+- Sample randomization parameters once at the beginning of each episode.
+- Keep sampled parameters constant throughout the episode.
+- Restore the nominal model before applying new randomization.
+- Never accumulate randomization relative to the previous episode.
+- Use reproducible, seeded random number generation.
+- Record the actual sampled values for every episode.
+- Preserve the nominal scene when randomization is disabled.
+- Support the assignment's required YAML variation interface.
+- Store nominal parameters and training randomization ranges in `sim_params.yaml`.
+- Support independent physics-only, visuals-only and combined randomization.
+- Sample continuous parameters uniformly within the specified ranges unless otherwise noted.
+
+Inspect the existing `execute_trial()` and `Environment.reset()` implementations carefully. The demonstrator must not accidentally reset or discard the sampled randomization parameters.
+
+There should be one authoritative episode initialization path.
+
+## 3. Physics randomization
+
+Implement the following initial training ranges.
+
+| Parameter | Nominal | Training range |
+|---|---:|---:|
+| Peg–fixture sliding friction | 0.5 | 0.4–0.6 |
+| Peg–finger sliding friction | 0.8 | 0.7–0.9 |
+| Peg mass multiplier | 1.0 | 0.8–1.2 |
+| Peg start X offset | 0 mm | −15 to +15 mm |
+| Peg start Y offset | 0 mm | −15 to +15 mm |
+| Fixture X offset | 0 mm | −10 to +10 mm |
+| Fixture Y offset | 0 mm | −10 to +10 mm |
+| Fixture yaw | 0 degrees | −5 to +5 degrees |
+| Arm actuator proportional gain multiplier | 1.0 | 0.9–1.1 |
+| Arm joint damping multiplier | 1.0 | 0.9–1.1 |
+
+### Friction
+
+Use the existing geom priority configuration to achieve the required effective peg–fixture and peg–finger friction coefficients.
+
+Modify all relevant fixture collision geoms, including the base and walls, and all relevant finger collision pads.
+
+Verify the resulting effective contact friction through MuJoCo's contact data. Do not assume the geom friction value necessarily equals the effective contact friction.
+
+### Peg mass
+
+Scale the peg's nominal mass and inertia consistently while preserving its geometry.
+
+Update MuJoCo's derived model quantities where necessary.
+
+### Peg start position
+
+Modify the peg's free-joint position after resetting the home keyframe.
+
+Keep the peg upright and its bottom resting on the table.
+
+### Fixture pose
+
+Modify the fixture body's position and yaw relative to its nominal pose.
+
+Ensure the three hole reference sites move with the fixture.
+
+The demonstrator must use the actual randomized hole positions, not hardcoded nominal positions.
+
+### Actuator parameters
+
+Randomize the six arm joints' proportional gains and damping around the current nominal settings.
+
+Use independent, seeded multipliers for each joint.
+
+For MuJoCo position actuators, update both gain and bias parameters consistently.
+
+Ensure the existing dynamic bias compensation reads the current randomized gains.
+
+Keep the calibrated gripper gain fixed.
+
+## 4. Parameters that must remain fixed
+
+Do not randomize or unnecessarily modify:
+
+- Hole clearances: left 1.0 mm, middle 0.5 mm, right 0.25 mm.
+- Peg geometry and dimensions.
+- Peg–table friction: 0.4.
+- Calibrated gripper actuator gain.
+- Robot joint limits.
+- Robot geometry and kinematics.
+- Physics timestep.
+- Solver settings.
+- Contact impedance and response settings (`solref`, `solimp`).
+- Contact dimensionality (`condim`).
+- Collision margins.
+- Camera intrinsics and image resolution.
+- Action latency, initially zero.
+- The 15 N force limit.
+- The 30-second episode timeout.
+- The 50 Hz control frequency.
+
+Hole clearance and action latency randomization will be used during subsequent stress testing. Do not introduce them into the initial training distribution.
+
+Preserve the original Menagerie robot parameters wherever they have not intentionally been modified to meet assignment requirements.
+
+## 5. Visual randomization
+
+Implement the following ranges.
+
+| Parameter | Training range |
+|---|---|
+| Light intensity | 0.7–1.3 times nominal |
+| Light azimuth | −180 to +180 degrees |
+| Light elevation | 40–80 degrees |
+| Light color temperature | 4000–7000 K |
+| Table textures | 5–8 variations |
+| Fixture textures | 4–6 variations |
+| Peg textures | 4–6 variations |
+| Front camera translation | ±10 mm per axis |
+| Front camera rotation | ±3 degrees per axis |
+| Wrist camera translation | ±3 mm per axis |
+| Wrist camera rotation | ±2 degrees per axis |
+| Distractor count | 0–3 |
+
+### Lighting
+
+Randomize light intensity, direction and approximate color temperature.
+
+Maintain sufficient illumination for the robot, peg and fixture to remain visible.
+
+Do not introduce unrealistic flickering or change lighting during an episode.
+
+### Textures
+
+Create or use a small collection of appropriate, legally usable texture assets.
+
+Include realistic variations in color, surface patterns and appearance.
+
+Keep visual material changes independent of collision geometry and physical friction.
+
+Avoid textures that make the hole openings indistinguishable or make task-relevant objects unnecessarily difficult to see.
+
+### Camera pose
+
+Apply offsets relative to the nominal camera poses.
+
+The assignment specifies camera offsets in each camera's own coordinate frame. Transform the sampled translation and rotation offsets correctly into the camera's parent frame.
+
+Keep the original camera intrinsics, field of view and resolution unchanged.
+
+The wrist camera must remain rigidly attached to the gripper.
+
+### Distractors
+
+Add between zero and three distractor objects per randomized episode.
+
+Use simple, appropriately sized tabletop objects.
+
+Reject placements that overlap the peg, fixture, robot base or interfere with the expected task trajectory.
+
+Initially, distractors should introduce visual complexity rather than physical obstacles.
+
+Keep distractor positions and appearances constant throughout an episode.
+
+## 6. Balanced scene seeds and language conditioning
+
+Use matched randomized scenes across all three target holes.
+
+For example:
+
+- Sample a scene using seed 42.
+- Execute a demonstration targeting the left hole.
+- Reset to the identical sampled scene.
+- Execute a demonstration targeting the middle hole.
+- Reset to the identical sampled scene.
+- Execute a demonstration targeting the right hole.
+
+The initial physical and visual conditions must be identical across the three episodes.
+
+Use separate random number streams for scene generation and instruction selection so changing the instruction does not affect scene randomization.
+
+This prevents the VLA from learning accidental correlations between scene appearance and target hole.
+
+If one target hole fails for a matched scene, preserve the successful episodes and failure metadata. Attempt to maintain matched scene coverage while filling the required per-hole quotas. Do not silently discard or conceal failures.
+
+## 7. Instruction wording
+
+Use the standard assignment instruction approximately 70% of the time and two alternative phrasings approximately 15% each.
+
+For the left hole:
+
+- 70%: "Insert the peg into the left hole."
+- 15%: "Place the peg in the left hole."
+- 15%: "Insert the peg in the hole on the left."
+
+Use equivalent phrasings for the middle and right holes.
+
+For the middle hole, ensure the wording is grammatically natural.
+
+Balance instruction distributions across target holes and randomization categories.
+
+Reserve unseen phrasings for Part 5 language generalization evaluation.
+
+Do not include the following evaluation examples in training:
+
+- "Put the peg into the opening on the far left."
+- "The center hole is your target."
+- "Pick up the peg and insert it into the rightmost opening."
+
+Create explicit training and held-out instruction pools.
+
+## 8. Demonstrator behavior
+
+Preserve the existing working feedback controller, including:
+
+- Cartesian position feedback.
+- Peg orientation feedback.
+- Gravity and dynamic bias compensation.
+- Peg-tip-to-TCP transformation.
+- Grasping, lifting and transport.
+- Force-aware insertion.
+- Spiral recovery, if already implemented.
+- Existing episode termination conditions.
+
+The demonstrator is allowed to access privileged simulation state to generate expert trajectories.
+
+The VLA is not.
+
+Do not change the demonstrator simply to make randomized episodes pass. If significant failures occur, investigate and document their causes before proposing changes.
+
+Do not silently narrow randomization ranges, increase force limits or change physics parameters to artificially improve dataset generation success.
+
+## 9. Episode success and filtering
+
+Only include successful, force-compliant demonstrations in the initial imitation-learning dataset.
+
+An episode is successful if:
+
+- The peg enters the correct target hole.
+- Insertion depth reaches at least 20 mm below the hole opening.
+- The peak peg–fixture normal contact force never exceeds 15 N throughout the episode.
+- The insertion is achieved within 30 seconds.
+
+Use the existing evaluator as the source of truth, extending it only where necessary to meet the assignment's requirements.
+
+Include successful demonstrations that contain:
+
+- Spiral recovery.
+- Force-aware retraction.
+- Position corrections.
+- Orientation corrections.
+- Other successful recovery behavior.
+
+Exclude from imitation learning:
+
+- Failed grasps.
+- Dropped pegs.
+- Wrong-hole insertions.
+- Insufficient insertion depth.
+- Timeouts.
+- Episodes exceeding the 15 N force limit, even if insertion succeeds.
+
+Preserve metadata for every attempted episode, including failed episodes.
+
+Keep failed state/action trajectories and representative failure videos separately where practical. Do not mix them into the successful training dataset.
+
+Rationale: standard SmolVLA imitation learning does not interpret unsuccessful demonstrations as negative examples. Including them without a suitable learning objective could teach undesirable actions. Failed trajectories may be useful later for failure analysis or targeted learned improvements.
+
+## 10. Observation and action recording
+
+Record data at the required 50 Hz control rate.
+
+Each training timestep must contain:
+
+| Field | Format |
+|---|---|
+| `observation.state` | 7 float32 values |
+| `observation.images.front` | 480 × 640 × 3 uint8 RGB |
+| `observation.images.wrist` | 480 × 640 × 3 uint8 RGB |
+| `action` | 7 float32 values |
+| `task` | Instruction string |
+| `timestamp` | Seconds |
+
+The joint order must be:
+
+1. Waist.
+2. Shoulder.
+3. Elbow.
+4. Forearm roll.
+5. Wrist angle.
+6. Wrist rotate.
+7. Gripper.
+
+The six arm values must use radians.
+
+The gripper must use the normalized 0–1 convention, where 0 is fully closed and 1 is fully open.
+
+Actions must be absolute position targets.
+
+### Synchronization
+
+This is critical.
+
+Record the observation corresponding to simulation state `s_t` before applying action `a_t`.
+
+Then apply the action and advance the environment by exactly one control interval.
+
+Do not pair an action with the observation resulting from that same action.
+
+Ensure both camera images and joint states correspond to the same simulation timestep.
+
+Check the current `Environment.step()` implementation carefully for observation/action alignment.
+
+Do not include privileged simulation state in the VLA input features.
+
+Peg pose, target hole pose, contact forces and other diagnostic values should be stored separately.
+
+## 11. LeRobot dataset export
+
+Export the successful demonstrations in a LeRobot dataset format compatible with the SmolVLA version we will use for Part 3.
+
+Inspect the installed LeRobot version and its dataset API before implementing the exporter.
+
+Use compressed video storage for both cameras rather than storing hundreds of thousands of uncompressed RGB images.
+
+Requirements:
+
+- Preserve episode boundaries.
+- Preserve the correct frame rate.
+- Preserve observation/action alignment.
+- Preserve instruction strings.
+- Preserve feature names and shapes.
+- Support incremental dataset generation.
+- Support interruption and resumption without duplicating episodes.
+- Ensure incomplete or failed episodes do not enter the training dataset.
+- Avoid retaining the entire dataset in RAM.
+- Validate that the exported dataset can be loaded by LeRobot.
+
+Do not start model training.
+
+## 12. Episode metadata and reporting
+
+For every attempted episode, record:
+
+- Episode ID.
+- Scene seed.
+- Target hole.
+- Instruction string.
+- Randomization category.
+- All sampled randomization values.
+- Success or failure.
+- Actual hole entered.
+- Insertion depth in millimeters.
+- Peak peg–fixture normal contact force.
+- Insertion time.
+- Total episode duration.
+- Number of recorded timesteps.
+- Failure mode.
+- Whether spiral recovery was activated, if available.
+- Whether the episode was included in the training dataset.
+
+Track both attempted and accepted demonstrations.
+
+Report demonstrator success rates before filtering, broken down by:
+
+- Target hole.
+- Randomization category.
+- Failure mode.
+
+Report peak force distributions and the distribution of sampled randomization parameters.
+
+Pay particular attention to whether filtering disproportionately removes difficult right-hole episodes or certain randomized conditions.
+
+Do not report the filtered dataset's 100% success rate as the demonstrator's actual success rate.
+
+## 13. Validation and implementation stages
+
+Complete the following stages in order.
+
+### Stage A — Baseline
+
+- Inspect the existing repository and assignment.
+- Identify current implementations that can be reused.
+- Run nominal demonstrations for all three holes.
+- Record baseline success, peak force and insertion depth.
+- Preserve this baseline for comparison.
+
+### Stage B — Physics randomization
+
+Implement and validate one category at a time:
+
+1. Peg start position.
+2. Fixture pose.
+3. Friction.
+4. Peg mass and inertia.
+5. Actuator gains and damping.
+
+For each category, verify that:
+
+- Values fall within the specified ranges.
+- The same seed reproduces the same values.
+- Different seeds produce different values.
+- Nominal values are restored between episodes.
+- The simulator remains functional.
+- The demonstrator uses the randomized scene state correctly.
+
+Run a small number of headless demonstrations for each category before testing combined randomization.
+
+### Stage C — Visual randomization
+
+Implement and validate:
+
+1. Lighting.
+2. Textures.
+3. Camera offsets.
+4. Distractors.
+
+Save representative front and wrist camera frames for visual inspection.
+
+Verify that task-relevant objects remain visible, that camera offsets use the correct coordinate frames, and that visual randomization does not unintentionally alter physics.
+
+### Stage D — Combined randomization
+
+Test all physics and visual randomization together.
+
+Verify deterministic scene generation and matched scene seeds across target holes.
+
+Investigate failures without silently modifying the specified training distribution.
+
+### Stage E — Recording and export
+
+Implement the synchronized observation/action recorder and LeRobot exporter.
+
+Run a small export test and verify:
+
+- Feature names.
+- Data types and shapes.
+- Frame counts.
+- Timestamps.
+- Video playback.
+- Action/state synchronization.
+- Episode boundaries.
+- Instruction labels.
+- Dataset loading.
+
+### Stage F — Dataset generation
+
+Generate the first 30 successful episodes, balanced across holes and representative of the final randomization distribution.
+
+Validate the resulting dataset before scaling up.
+
+Then expand incrementally to 150 and finally 300 successful episodes.
+
+Maintain the exact final distribution specified in Section 1.
+
+Record the actual number of attempts and all failed episodes.
+
+Implement a configurable maximum attempt count so that dataset generation cannot run indefinitely if a quota cannot be reached.
+
+If a quota cannot be reached within reasonable attempts, report the blocker and the completed dataset rather than concealing failures or weakening requirements.
+
+## 14. Training and validation separation
+
+The target of 300 successful episodes refers to the training dataset.
+
+Reserve separate scene seeds for validation and future policy evaluation.
+
+Keep all episodes generated from a matched scene seed in the same split.
+
+Do not split individual frames randomly between training and validation.
+
+Use held-out seeds and held-out instructions to prevent data leakage.
+
+Prepare a small separate validation dataset or evaluation scene configuration without reducing the 300-episode training target.
+
+## 15. Expected architecture
+
+Prefer the following responsibilities, adapting to existing repository conventions:
+
+- `sim_params.yaml`: Nominal simulation parameters and randomization ranges.
+- `randomization.py`: Seeded sampling and model randomization.
+- `environment.py`: Scene initialization, reset, action application, physics stepping and observations.
+- `demonstrator.py`: Existing expert feedback controller.
+- `generate_dataset.py`: Dataset generation orchestration, quotas, recording and filtering.
+- Dataset exporter: LeRobot-compatible storage.
+- `evaluate.py`: Shared episode evaluation and success criteria.
+
+Avoid unnecessary abstraction or duplicate functionality.
+
+Provide CLI arguments for dataset size, output location, seed, randomization category and resuming generation.
+
+## 16. Engineering justification and change logs
+
+Maintain a detailed Part 2 change log throughout implementation.
+
+For every meaningful change, document:
+
+- What changed.
+- Why it changed.
+- Which assignment requirement it addresses.
+- How it was tested.
+- Test results.
+- Any observed limitations or tradeoffs.
+
+Explain the rationale for the selected randomization ranges, dataset size, instruction distribution and successful-only imitation-learning strategy.
+
+Distinguish engineering assumptions from measured physical parameters.
+
+Record runtime, storage usage and data generation throughput to inform the subsequent training plan.
+
+Keep the code simple, readable and explainable during a live technical interview.
+
+## Definition of done
+
+Part 2 is complete when:
+
+- All specified physics and visual randomization categories are implemented and validated.
+- Randomization is reproducible and sampled once per episode.
+- Nominal simulation behavior is preserved.
+- Demonstrations are recorded at 50 Hz with correctly synchronized observations and actions.
+- Both camera streams are exported correctly.
+- Failed and over-force episodes are excluded from imitation learning but retained for analysis.
+- The dataset contains 300 successful demonstrations with the specified distribution.
+- All three target holes and training instruction variants are represented.
+- The dataset loads successfully through LeRobot.
+- Training and evaluation seeds are separated.
+- Documentation, validation results and change logs are complete.
+
+If any of these objectives cannot be completed, clearly document the blocker, evidence, attempted solutions and remaining work.
+
+Work through the stages systematically. Do not stop after merely implementing the randomization functions. Validate the actual data generation pipeline end to end and produce the dataset.
+
+Do not begin Part 3 training or consume the assignment's training GPU-hour budget.

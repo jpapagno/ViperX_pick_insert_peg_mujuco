@@ -1,0 +1,29 @@
+00:00:00  For this project, I built a language-conditioned peg insertion environment for the Viper X three hundred S using MuJoCo.
+
+00:00:10  I chose MuJoCo for compute efficiency and the supplied robot asset.
+
+00:00:15  A five millimeter deeper grasp cut slip under the same axial load.
+
+00:00:22  Orientation feedback and extra settling helped take my controller from zero to sixty compliant insertions in sixty randomized trials.
+
+00:00:30  I collected three hundred successful demonstrations, one hundred per hole.
+
+00:00:35  Ninety percent varied physics, appearance, or both.
+
+00:00:40  Matched scenes helped teach the policy to use the instruction to choose its destination.
+
+00:00:45  I froze the vision-language backbone, tuned the action expert, and adapted the policy to seven state values and seven action values.
+
+00:00:52  I selected the checkpoint at about a hundred and nine thousand steps, executing five actions before replanning.
+
+00:01:03  In the interim robustness evaluation, 87.6% approached the instructed hole within five millimeters.
+
+00:01:10  The policy reached the target, but precise alignment remained the bottleneck. This middle-hole attempt ended with zero entry.
+
+00:01:18  The ungated residual disrupted grasping. I gated corrections to insertion, then simplified the reward around depth and force.
+
+00:01:26  The privileged oracle showed the bound allowed insertion. My learned residual managed two successes, but later checkpoints did not repeat them.
+
+00:01:35  I expect alignment and contact to break first on hardware because tracking, camera calibration, and friction will differ.
+
+00:01:43  I would collect targeted insertion demos, validate residual learning, calibrate the real arm, and optimize inference. Training used fourteen GPU hours, two over budget.

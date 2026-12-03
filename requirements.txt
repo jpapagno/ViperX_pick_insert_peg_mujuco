@@ -1,6 +1,17 @@
-mujoco>=3.2.0
+# MuJoCo simulation and inverse kinematics
+mujoco==4.1.0
 numpy
-mink>=1.3.0
+mink==1.4.0
 daqp
 pyyaml
 pillow
+
+# Dataset export, SmolVLA training, and evaluation
+lerobot[smolvla]==0.4.4
+filelock
+torch==2.10.0
+torchvision==0.25.0
+transformers==4.57.6
+tensorboard==2.20.0
+matplotlib==3.10.8
+nvidia-ml-py

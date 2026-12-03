@@ -1,0 +1,35 @@
+base: output/part3/training/final/00109477
+horizon: 5
+gate: configs/part4/insertion_gated_residual.yaml
+episode_ticks: 200
+retention_ticks: 10
+train_seed: 76110000
+evaluation_seed: 77110000
+train_handoffs_per_hole: 4
+max_seed_attempts_per_bank: 100
+bench_envs: [1, 4, 8, 16, 32]
+bench_ticks: 15
+cached_speedup: 2.0
+trial_train_minutes: 30
+extended_train_minutes: 180
+eval_every_train_minutes: 10
+minimum_updates_before_eval: 32
+progression_success: 0.80
+continue_minimum_gain: 0.10
+eval_episodes: 30
+previous_stage_fraction: 0.20
+sac:
+  gamma: 0.999
+  tau: 0.005
+  learning_rate: 0.0003
+  entropy_weight: 0.001
+  initial_log_std: -2.3
+  warmup_steps: 256
+  update_every: 8
+  batch_size: 128
+  replay_capacity: 200000
+stages:
+  - {name: easy_left, holes: [left], physics: nominal, height_mm: [5, 15], xy_mm: 5, tilt_deg: 5}
+  - {name: misaligned_left, holes: [left], physics: nominal, height_mm: [5, 18], min_xy_mm: 2, xy_mm: 12, tilt_deg: 12}
+  - {name: three_holes, holes: [left, middle, right], physics: nominal, height_mm: [5, 18], xy_mm: 15, tilt_deg: 15}
+  - {name: randomized_live_handoffs, holes: [left, middle, right], physics: physics, height_mm: [5, 18], xy_mm: 15, tilt_deg: 15}

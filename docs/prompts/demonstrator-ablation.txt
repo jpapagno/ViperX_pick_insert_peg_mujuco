@@ -1,0 +1,235 @@
+# Task: Implement an Automated Demonstrator Ablation Study
+
+Minimize Codex token and credit consumption. This is an implementation task, not an iterative optimization task.
+
+Read the assignment, existing demonstrator, environment, IK implementation and relevant evaluation utilities. Reuse existing functionality wherever possible.
+
+## 1. Implementation
+
+Create two files, adapting paths to existing repository conventions:
+
+- `demonstrator_ablation.py`: Configurable experimental demonstrator.
+- `run_ablation.py`: Automated evaluation runner and results generator.
+
+Do not create ten separate copies of the demonstrator. Use configuration flags and parameter presets within a shared implementation.
+
+Do not modify the production demonstrator, simulation physics or existing training dataset.
+
+## 2. Controller variants
+
+Implement the following cumulative configurations:
+
+| Variant | Modification added |
+|---|---|
+| V0 | Exact assignment-prescribed demonstrator |
+| V1 | Dynamic bias compensation |
+| V2 | Grasp stability improvements |
+| V3 | Force guard |
+| V4 | Reduced movement speeds |
+| V5 | Dynamic peg-to-TCP transformation |
+| V6 | Cartesian position PI feedback |
+| V7 | Peg orientation feedback |
+| V8 | Extended pre-insertion settling |
+| V9 | Final peg release behavior |
+
+Each variant inherits the functionality of the previous variant.
+
+### V0: Assignment baseline
+
+Follow the prescribed algorithm:
+
+- Approach 60 mm above the peg at 150 mm/s.
+- Grasp 15 mm below the peg top at 30 mm/s.
+- Close the gripper and wait 0.5 seconds.
+- Lift 80 mm.
+- Carry at 150 mm/s to a position where the peg tip is 15 mm above the target hole.
+- Maintain fixed downward gripper orientation.
+- Settle for 0.3 seconds.
+- Descend at 10 mm/s.
+- Detect stalls using less than 0.5 mm downward progress over 0.3 seconds before entry.
+- Execute the specified Archimedean spiral: 0.5 mm pitch, 3 mm maximum radius, 5 mm/s arc speed and 2 mm downward command.
+- Exit spiral at 2 mm insertion depth.
+- Insert at 10 mm/s to 22 mm, then stop.
+- Terminate upon exceeding 15 N or reaching 30 seconds.
+
+Use a fixed peg-to-TCP offset based on the expected grasp geometry.
+
+Do not include any additional feedback or compensation mechanisms.
+
+### V1: Bias compensation
+
+Add the production demonstrator's generalized bias compensation using joint bias forces and actuator gains.
+
+### V2: Grasp stability
+
+Change grasp depth to 20 mm and add 0.3 seconds of pre-grasp settling.
+
+### V3: Force guard
+
+Add the 3 N soft force guard, 5 mm/s upward reference retraction and force-aware spiral pausing.
+
+### V4: Movement speeds
+
+Change lift speed to 100 mm/s, carry speed to 80 mm/s and near-contact descent/insertion speed to 4 mm/s.
+
+### V5: Dynamic TCP offset
+
+Continuously calculate the actual peg-tip-to-TCP transformation, keeping orientation fixed downward.
+
+### V6: Position feedback
+
+Add the existing Cartesian PI controller, including its gains, integral limits and spiral-specific vertical integral handling.
+
+### V7: Orientation feedback
+
+Add the existing peg orientation PI controller with its production gains and limits.
+
+### V8: Settling
+
+Increase pre-insertion settling to 1.5 seconds.
+
+### V9: Release
+
+Release the peg at 22 mm and wait 0.5 seconds.
+
+V9 must reproduce the current production demonstrator. Reuse its exact behavior wherever possible.
+
+## 3. Automated evaluation script
+
+Implement a single command that evaluates all controller variants without requiring further Codex involvement.
+
+The script should:
+
+- Evaluate all ten variants.
+- Evaluate all three target holes.
+- Run 20 distinct held-out randomized physics scenes per hole.
+- Use identical scene seeds and sampled parameters across variants.
+- Use existing Part 2 physics randomization ranges.
+- Disable visual randomization and rendering.
+- Run in parallel using configurable CPU workers.
+- Include one nominal trial per hole per variant.
+- Save each episode result immediately.
+- Support interruption and resumption.
+- Skip completed experiments when resuming.
+- Continue processing if an individual episode fails.
+- Automatically generate summary tables when evaluation finishes.
+
+Use the existing environment, evaluator, success criteria and physics parameters.
+
+The default study should contain 600 randomized episodes and 30 nominal episodes.
+
+Add optional CLI flags for:
+
+- Number of episodes per hole.
+- Number of workers.
+- Selected variants.
+- Selected holes.
+- Base seed.
+- Output directory.
+- Resume.
+- Removal ablations.
+
+Removal ablations should be disabled by default. When enabled, evaluate the complete controller with individual enhancements disabled, using the same matched scene seeds.
+
+## 4. Metrics
+
+Record the following automatically for every episode:
+
+- Controller variant.
+- Target hole.
+- Scene seed.
+- Sampled randomization parameters.
+- Success.
+- Actual hole entered.
+- Peak contact force.
+- Insertion depth.
+- Insertion time.
+- Episode duration.
+- Failure mode.
+- Spiral activation.
+- Spiral recovery success.
+- Pre-insertion XY alignment error.
+- Pre-insertion peg tilt.
+- Grasp slip, if available.
+- Force guard activations.
+
+Reuse existing diagnostic information wherever possible. Avoid implementing expensive instrumentation unnecessarily.
+
+## 5. Automatic outputs
+
+Save results under `output/ablation/`.
+
+Generate:
+
+- `episodes.jsonl`: Raw per-episode results.
+- `summary.json`: Aggregated metrics.
+- `summary.csv`: Tabular aggregated results.
+- `report.md`: Human-readable Markdown tables.
+- `config.json`: Experimental configuration and seeds.
+
+The main report must include:
+
+| Variant | Modification | Left success | Middle success | Right success | Overall success | Median peak force | P90 peak force | Max peak force | Median duration |
+
+Also include:
+
+- Separate nominal and randomized results.
+- Failure-mode counts.
+- Spiral activation and recovery rates.
+- Median pre-insertion alignment errors.
+- Median peg tilt.
+- Matched failure-to-success and success-to-failure counts between consecutive variants.
+
+Generate these tables programmatically. Do not require an AI agent to inspect individual episode results.
+
+## 6. Minimal validation
+
+Before finishing implementation, run only a small smoke test.
+
+- Verify that all ten variants instantiate and execute.
+- Verify that V0 follows the prescribed algorithm.
+- Compare V9 against the existing production demonstrator on identical nominal scenes.
+- Verify that result aggregation works.
+- Verify that the same seed produces identical scene parameters across variants.
+- Verify that resume functionality works.
+
+Do not repeatedly tune or optimize the controllers.
+
+Do not attempt to fix poor success rates. Poor performance is a valid ablation result.
+
+## 7. Credit conservation
+
+Follow these constraints:
+
+- Do not use an autonomous optimization loop.
+- Do not monitor individual simulation episodes through repeated tool calls.
+- Do not repeatedly read large simulation logs.
+- Do not generate lengthy explanations during implementation.
+- Do not manually analyze each controller's failures.
+- Do not generate videos or render camera images.
+- Do not perform model training.
+- Do not install unnecessary dependencies.
+- Do not restructure unrelated repository code.
+- Use compact console output showing aggregate progress rather than per-step simulation logs.
+
+Implement the complete study upfront and delegate execution, result collection and aggregation to Python.
+
+After the smoke tests pass, stop and provide the exact command for me to run the full study independently.
+
+The intended command should resemble:
+
+```powershell
+.\.venv\Scripts\python.exe src/run_ablation.py --episodes-per-hole 20 --workers 12 --output output/ablation
+```
+
+Adapt the command to the actual repository structure.
+
+The final response should be concise and contain only:
+
+1. Files created or modified.
+2. Smoke-test results.
+3. Command to run the full study.
+4. Location of the generated results.
+5. Any actual implementation blockers.
+
+Do not launch the full evaluation yourself.

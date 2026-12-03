@@ -5,13 +5,13 @@
 - Existing WSL working tree based on 29d5bf8, including its pre-existing modifications. No controller or physics changes.
 - Docker image viperx_pick_insert_peg_mujuco-mujoco-dev:latest (39e0ab20681a), CPU headless, right hole, home keyframe, no randomization or seed.
 - First Docker launch used python, which the image does not provide. It exited before simulation. The baseline used python3 and the existing execute_trial entry point without rendering.
-- Final depth -0.8303 mm (tip above opening), offset 1.1056 mm, peak normal force 15.0953 N, stopped at 11.6600 simulated seconds. Failed to insert and exceeded the force limit. No release. Raw output retained in docs/right-hole-trials/baseline.log.
+- Final depth -0.8303 mm (tip above opening), offset 1.1056 mm, peak normal force 15.0953 N, stopped at 11.6600 simulated seconds. Failed to insert and exceeded the force limit. No release. Raw output retained in output/docs-cleanup-archive/right-hole-trials/baseline.log.
 - Peg tilt was 5.3 degrees at pre-insertion (3.7 before lowering). Descent stalled at -1.2 mm depth and about 1.0 mm lateral offset. On the first spiral retract, the shoulder target changed by +3.266 degrees and interval peak normal force rose from 1.92 N to 15.10 N.
 - Hypotheses, in order: preserve the actuator command across the spiral handoff to avoid the force spike, close the orientation loop to reduce tilt before contact, and improve lateral tracking to reduce rim offset. Each needs an independent evaluation after reviewing the assignment requirements.
 
 ## Baseline phase diagnostics (2026-12-01)
 
-- Repeated the same deterministic Docker baseline with a read-only Python wrapper that recorded the state at each phase boundary. No implementation or physics changes. Raw output retained in docs/right-hole-trials/baseline-phases.log.
+- Repeated the same deterministic Docker baseline with a read-only Python wrapper that recorded the state at each phase boundary. No implementation or physics changes. Raw output retained in output/docs-cleanup-archive/right-hole-trials/baseline-phases.log.
 - After grasp and lift, peg tilt was 2.12 and 3.35 degrees, respectively. The tip rose 44.32 mm during lift. The tip moved 2.28 mm relative to the TCP between lift and the pre-insertion waypoint. At that waypoint, offset was 0.462 mm and tilt was 5.31 degrees. At the insertion stall, offset was 0.993 mm and tilt was 8.43 degrees, with a 2.700 N peak up to that point.
 - Final depth -0.8303 mm, peak 15.0953 N, termination 11.6600 s. Same rim stall and first spiral retract force violation. No release. This repetition verifies the measurements for the same input and contributes zero distinct seeded trials.
 
@@ -37,7 +37,7 @@
 - From the WSL project root, reproduce headless with:
 
 ```sh
-docker run --rm --entrypoint python3 -e OPENBLAS_NUM_THREADS=1 -e PYTHONPATH=/workspace/src -v "$PWD:/workspace:ro" viperx_pick_insert_peg_mujuco-mujoco-dev /workspace/docs/right-hole-trials/feedback_probe.py --jobs 5 101 102 103 104 105 106 107 108 109 110
+docker run --rm --entrypoint python3 -e OPENBLAS_NUM_THREADS=1 -e PYTHONPATH=/workspace -v "$PWD:/workspace:ro" viperx_pick_insert_peg_mujuco-mujoco-dev /workspace/output/docs-cleanup-archive/right-hole-trials/feedback_probe.py --jobs 5 101 102 103 104 105 106 107 108 109 110
 ```
 
 | Seed | Actual depth (mm) | Episode peak (N) | Episode time (s) | Right-hole result | Failure reason |
@@ -53,8 +53,8 @@ docker run --rm --entrypoint python3 -e OPENBLAS_NUM_THREADS=1 -e PYTHONPATH=/wo
 | 109 | 25.10856 | 1.08852 | 17.2 | Pass | None |
 | 110 | 25.10877 | 1.28144 | 17.2 | Pass | None |
 
-Full sampled values and diagnostics: docs/right-hole-trials/feedback-seeded-01.jsonl. This is a targeted 10-trial acceptance run at nominal right clearance; the ranges above define its scope. Neither the middle nor left hole was evaluated.
+Full sampled values and diagnostics: output/docs-cleanup-archive/right-hole-trials/feedback-seeded-01.jsonl. This is a targeted 10-trial acceptance run at nominal right clearance; the ranges above define its scope. Neither the middle nor left hole was evaluated.
 
 ## Nominal IK and actuator audit (2026-12-01)
 
-- Replayed the retained controller through execute_trial with read-only forward-kinematics checks after each of 810 IK calls. The 95th percentile IK position residual was 0.092 mm and the orientation residual was 0.0021 degrees, compared with a 15.237 mm desired-to-measured TCP position deviation across motion. Worst-case IK residual was 7.704 mm, so IK error was also present on some commands. The nominal replay matched the earlier result, including release at 22.0503 mm and final depth 25.1085 mm, peak force 1.1933 N and completion at 17.2000 s. Success, no failure reason. This replay does not add to the seeded streak. Raw measurements: docs/right-hole-trials/feedback-ik-audit.jsonl.
+- Replayed the retained controller through execute_trial with read-only forward-kinematics checks after each of 810 IK calls. The 95th percentile IK position residual was 0.092 mm and the orientation residual was 0.0021 degrees, compared with a 15.237 mm desired-to-measured TCP position deviation across motion. Worst-case IK residual was 7.704 mm, so IK error was also present on some commands. The nominal replay matched the earlier result, including release at 22.0503 mm and final depth 25.1085 mm, peak force 1.1933 N and completion at 17.2000 s. Success, no failure reason. This replay does not add to the seeded streak. Raw measurements: output/docs-cleanup-archive/right-hole-trials/feedback-ik-audit.jsonl.

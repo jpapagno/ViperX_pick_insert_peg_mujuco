@@ -1,0 +1,129 @@
+1
+00:00:00,260 --> 00:00:05,573
+For this project, I built a language-
+conditioned peg insertion environment for
+
+2
+00:00:05,573 --> 00:00:08,330
+the Viper X three hundred S using MuJoCo.
+
+3
+00:00:10,260 --> 00:00:14,690
+I chose MuJoCo for compute efficiency and
+the supplied robot asset.
+
+4
+00:00:15,260 --> 00:00:19,890
+A five millimeter deeper grasp cut slip
+under the same axial load.
+
+5
+00:00:22,260 --> 00:00:26,650
+Orientation feedback and extra settling
+helped take my controller from zero to
+
+6
+00:00:26,650 --> 00:00:29,690
+sixty compliant insertions in sixty
+randomized trials.
+
+7
+00:00:30,260 --> 00:00:34,690
+I collected three hundred successful
+demonstrations, one hundred per hole.
+
+8
+00:00:35,260 --> 00:00:39,270
+Ninety percent varied physics,
+appearance, or both.
+
+9
+00:00:40,260 --> 00:00:44,079
+Matched scenes helped teach the policy to
+use the instruction to choose its
+
+10
+00:00:44,079 --> 00:00:44,690
+destination.
+
+11
+00:00:45,260 --> 00:00:49,089
+I froze the vision-language backbone,
+tuned the action expert, and adapted the
+
+12
+00:00:49,089 --> 00:00:51,690
+policy to seven state values and seven
+action values.
+
+13
+00:00:52,260 --> 00:00:57,052
+I selected the checkpoint at about a
+hundred and nine thousand steps,
+
+14
+00:00:57,052 --> 00:00:59,900
+executing five actions before replanning.
+
+15
+00:01:03,260 --> 00:01:08,115
+In the interim robustness evaluation,
+87.6% approached the instructed hole
+
+16
+00:01:08,115 --> 00:01:09,690
+within five millimeters.
+
+17
+00:01:10,260 --> 00:01:14,155
+The policy reached the target, but
+precise alignment remained the
+
+18
+00:01:14,155 --> 00:01:17,690
+bottleneck. This middle-hole attempt
+ended with zero entry.
+
+19
+00:01:18,260 --> 00:01:22,994
+The ungated residual disrupted grasping.
+I gated corrections to insertion, then
+
+20
+00:01:22,994 --> 00:01:25,690
+simplified the reward around depth and
+force.
+
+21
+00:01:26,260 --> 00:01:30,831
+The privileged oracle showed the bound
+allowed insertion. My learned residual
+
+22
+00:01:30,831 --> 00:01:34,690
+managed two successes, but later
+checkpoints did not repeat them.
+
+23
+00:01:35,260 --> 00:01:39,904
+I expect alignment and contact to break
+first on hardware because tracking,
+
+24
+00:01:39,904 --> 00:01:42,690
+camera calibration, and friction will
+differ.
+
+25
+00:01:43,260 --> 00:01:47,975
+I would collect targeted insertion demos,
+validate residual learning, calibrate the
+
+26
+00:01:47,975 --> 00:01:52,008
+real arm, and optimize inference.
+Training used fourteen GPU hours, two
+
+27
+00:01:52,008 --> 00:01:52,690
+over budget.

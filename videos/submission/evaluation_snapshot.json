@@ -1,0 +1,1309 @@
+{
+  "suite": "Part 6 robustness",
+  "status": "interim",
+  "source": "output/submission_evaluations/part6/episodes.json",
+  "source_sha256": "39ae9976fce2a8b9e44dcaa24a4961472999756651eed223982590d55e78a666",
+  "snapshot_utc": "2026-12-03T22:11:12.725859+00:00",
+  "planned": 280,
+  "scored": 129,
+  "included_rows": [
+    {
+      "scene_id": "00-0000",
+      "variation": "Nominal",
+      "inference_seed": 9223372036854875808,
+      "correct_approach_5mm": true,
+      "correct_approach_2mm": false,
+      "wrong_hole_approach": false,
+      "success": false,
+      "insertion_depth_mm": 0.0
+    },
+    {
+      "scene_id": "00-0001",
+      "variation": "Nominal",
+      "inference_seed": 9223372036854875809,
+      "correct_approach_5mm": true,
+      "correct_approach_2mm": true,
+      "wrong_hole_approach": false,
+      "success": false,
+      "insertion_depth_mm": 2.155362526032663
+    },
+    {
+      "scene_id": "00-0002",
+      "variation": "Nominal",
+      "inference_seed": 9223372036854875810,
+      "correct_approach_5mm": true,
+      "correct_approach_2mm": true,
+      "wrong_hole_approach": false,
+      "success": false,
+      "insertion_depth_mm": 3.207078188384685
+    },
+    {
+      "scene_id": "00-0003",
+      "variation": "Nominal",
+      "inference_seed": 9223372036854875811,
+      "correct_approach_5mm": true,
+      "correct_approach_2mm": true,
+      "wrong_hole_approach": false,
+      "success": false,
+      "insertion_depth_mm": 0.0
+    },
+    {
+      "scene_id": "00-0004",
+      "variation": "Nominal",
+      "inference_seed": 9223372036854875812,
+      "correct_approach_5mm": true,
+      "correct_approach_2mm": true,
+      "wrong_hole_approach": false,
+      "success": false,
+      "insertion_depth_mm": 0.0
+    },
+    {
+      "scene_id": "00-0005",
+      "variation": "Nominal",
+      "inference_seed": 9223372036854875813,
+      "correct_approach_5mm": true,
+      "correct_approach_2mm": true,
+      "wrong_hole_approach": false,
+      "success": false,
+      "insertion_depth_mm": 4.15382979207107
+    },
+    {
+      "scene_id": "00-0006",
+      "variation": "Nominal",
+      "inference_seed": 9223372036854875814,
+      "correct_approach_5mm": true,
+      "correct_approach_2mm": true,
+      "wrong_hole_approach": false,
+      "success": false,
+      "insertion_depth_mm": 0.0
+    },
+    {
+      "scene_id": "00-0007",
+      "variation": "Nominal",
+      "inference_seed": 9223372036854875815,
+      "correct_approach_5mm": true,
+      "correct_approach_2mm": true,
+      "wrong_hole_approach": false,
+      "success": false,
+      "insertion_depth_mm": 0.0
+    },
+    {
+      "scene_id": "00-0008",
+      "variation": "Nominal",
+      "inference_seed": 9223372036854875816,
+      "correct_approach_5mm": true,
+      "correct_approach_2mm": true,
+      "wrong_hole_approach": false,
+      "success": false,
+      "insertion_depth_mm": 3.22142824231024
+    },
+    {
+      "scene_id": "00-0009",
+      "variation": "Nominal",
+      "inference_seed": 9223372036854875817,
+      "correct_approach_5mm": true,
+      "correct_approach_2mm": false,
+      "wrong_hole_approach": false,
+      "success": false,
+      "insertion_depth_mm": 0.0
+    },
+    {
+      "scene_id": "00-0010",
+      "variation": "Nominal",
+      "inference_seed": 9223372036854875818,
+      "correct_approach_5mm": false,
+      "correct_approach_2mm": false,
+      "wrong_hole_approach": false,
+      "success": false,
+      "insertion_depth_mm": 0.0
+    },
+    {
+      "scene_id": "00-0011",
+      "variation": "Nominal",
+      "inference_seed": 9223372036854875819,
+      "correct_approach_5mm": true,
+      "correct_approach_2mm": true,
+      "wrong_hole_approach": false,
+      "success": false,
+      "insertion_depth_mm": 0.0
+    },
+    {
+      "scene_id": "00-0012",
+      "variation": "Nominal",
+      "inference_seed": 9223372036854875820,
+      "correct_approach_5mm": true,
+      "correct_approach_2mm": true,
+      "wrong_hole_approach": false,
+      "success": false,
+      "insertion_depth_mm": 0.0
+    },
+    {
+      "scene_id": "00-0013",
+      "variation": "Nominal",
+      "inference_seed": 9223372036854875821,
+      "correct_approach_5mm": true,
+      "correct_approach_2mm": true,
+      "wrong_hole_approach": false,
+      "success": false,
+      "insertion_depth_mm": 2.546925153672799
+    },
+    {
+      "scene_id": "00-0014",
+      "variation": "Nominal",
+      "inference_seed": 9223372036854875822,
+      "correct_approach_5mm": true,
+      "correct_approach_2mm": false,
+      "wrong_hole_approach": false,
+      "success": false,
+      "insertion_depth_mm": 0.0
+    },
+    {
+      "scene_id": "00-0015",
+      "variation": "Nominal",
+      "inference_seed": 9223372036854875823,
+      "correct_approach_5mm": true,
+      "correct_approach_2mm": true,
+      "wrong_hole_approach": false,
+      "success": false,
+      "insertion_depth_mm": 0.0
+    },
+    {
+      "scene_id": "00-0016",
+      "variation": "Nominal",
+      "inference_seed": 9223372036854875824,
+      "correct_approach_5mm": true,
+      "correct_approach_2mm": true,
+      "wrong_hole_approach": false,
+      "success": false,
+      "insertion_depth_mm": 0.0
+    },
+    {
+      "scene_id": "00-0017",
+      "variation": "Nominal",
+      "inference_seed": 9223372036854875825,
+      "correct_approach_5mm": true,
+      "correct_approach_2mm": true,
+      "wrong_hole_approach": false,
+      "success": false,
+      "insertion_depth_mm": 0.0
+    },
+    {
+      "scene_id": "00-0018",
+      "variation": "Nominal",
+      "inference_seed": 9223372036854875826,
+      "correct_approach_5mm": true,
+      "correct_approach_2mm": true,
+      "wrong_hole_approach": false,
+      "success": false,
+      "insertion_depth_mm": 0.0
+    },
+    {
+      "scene_id": "00-0019",
+      "variation": "Nominal",
+      "inference_seed": 9223372036854875827,
+      "correct_approach_5mm": true,
+      "correct_approach_2mm": true,
+      "wrong_hole_approach": false,
+      "success": false,
+      "insertion_depth_mm": 0.0
+    },
+    {
+      "scene_id": "01-0000",
+      "variation": "Clearance",
+      "inference_seed": 9223372036854875808,
+      "correct_approach_5mm": true,
+      "correct_approach_2mm": true,
+      "wrong_hole_approach": false,
+      "success": false,
+      "insertion_depth_mm": 0.0
+    },
+    {
+      "scene_id": "01-0001",
+      "variation": "Clearance",
+      "inference_seed": 9223372036854875809,
+      "correct_approach_5mm": true,
+      "correct_approach_2mm": false,
+      "wrong_hole_approach": false,
+      "success": false,
+      "insertion_depth_mm": 0.0
+    },
+    {
+      "scene_id": "01-0002",
+      "variation": "Clearance",
+      "inference_seed": 9223372036854875810,
+      "correct_approach_5mm": true,
+      "correct_approach_2mm": true,
+      "wrong_hole_approach": false,
+      "success": false,
+      "insertion_depth_mm": 0.0
+    },
+    {
+      "scene_id": "01-0003",
+      "variation": "Clearance",
+      "inference_seed": 9223372036854875811,
+      "correct_approach_5mm": true,
+      "correct_approach_2mm": true,
+      "wrong_hole_approach": false,
+      "success": false,
+      "insertion_depth_mm": 0.0
+    },
+    {
+      "scene_id": "01-0004",
+      "variation": "Clearance",
+      "inference_seed": 9223372036854875812,
+      "correct_approach_5mm": true,
+      "correct_approach_2mm": true,
+      "wrong_hole_approach": false,
+      "success": false,
+      "insertion_depth_mm": 0.0
+    },
+    {
+      "scene_id": "01-0005",
+      "variation": "Clearance",
+      "inference_seed": 9223372036854875813,
+      "correct_approach_5mm": true,
+      "correct_approach_2mm": true,
+      "wrong_hole_approach": false,
+      "success": false,
+      "insertion_depth_mm": 7.43107845641899
+    },
+    {
+      "scene_id": "01-0006",
+      "variation": "Clearance",
+      "inference_seed": 9223372036854875814,
+      "correct_approach_5mm": true,
+      "correct_approach_2mm": false,
+      "wrong_hole_approach": false,
+      "success": false,
+      "insertion_depth_mm": 0.0
+    },
+    {
+      "scene_id": "01-0007",
+      "variation": "Clearance",
+      "inference_seed": 9223372036854875815,
+      "correct_approach_5mm": true,
+      "correct_approach_2mm": true,
+      "wrong_hole_approach": false,
+      "success": false,
+      "insertion_depth_mm": 0.0
+    },
+    {
+      "scene_id": "01-0008",
+      "variation": "Clearance",
+      "inference_seed": 9223372036854875816,
+      "correct_approach_5mm": true,
+      "correct_approach_2mm": true,
+      "wrong_hole_approach": false,
+      "success": false,
+      "insertion_depth_mm": 4.085371684919545
+    },
+    {
+      "scene_id": "01-0009",
+      "variation": "Clearance",
+      "inference_seed": 9223372036854875817,
+      "correct_approach_5mm": true,
+      "correct_approach_2mm": false,
+      "wrong_hole_approach": false,
+      "success": false,
+      "insertion_depth_mm": 0.0
+    },
+    {
+      "scene_id": "01-0010",
+      "variation": "Clearance",
+      "inference_seed": 9223372036854875818,
+      "correct_approach_5mm": true,
+      "correct_approach_2mm": false,
+      "wrong_hole_approach": false,
+      "success": false,
+      "insertion_depth_mm": 0.0
+    },
+    {
+      "scene_id": "01-0011",
+      "variation": "Clearance",
+      "inference_seed": 9223372036854875819,
+      "correct_approach_5mm": true,
+      "correct_approach_2mm": true,
+      "wrong_hole_approach": false,
+      "success": false,
+      "insertion_depth_mm": 2.126050570288935
+    },
+    {
+      "scene_id": "01-0012",
+      "variation": "Clearance",
+      "inference_seed": 9223372036854875820,
+      "correct_approach_5mm": true,
+      "correct_approach_2mm": true,
+      "wrong_hole_approach": false,
+      "success": false,
+      "insertion_depth_mm": 0.0
+    },
+    {
+      "scene_id": "01-0013",
+      "variation": "Clearance",
+      "inference_seed": 9223372036854875821,
+      "correct_approach_5mm": true,
+      "correct_approach_2mm": true,
+      "wrong_hole_approach": false,
+      "success": false,
+      "insertion_depth_mm": 0.0
+    },
+    {
+      "scene_id": "01-0014",
+      "variation": "Clearance",
+      "inference_seed": 9223372036854875822,
+      "correct_approach_5mm": true,
+      "correct_approach_2mm": true,
+      "wrong_hole_approach": false,
+      "success": false,
+      "insertion_depth_mm": 0.0
+    },
+    {
+      "scene_id": "01-0015",
+      "variation": "Clearance",
+      "inference_seed": 9223372036854875823,
+      "correct_approach_5mm": true,
+      "correct_approach_2mm": true,
+      "wrong_hole_approach": false,
+      "success": false,
+      "insertion_depth_mm": 0.0
+    },
+    {
+      "scene_id": "01-0016",
+      "variation": "Clearance",
+      "inference_seed": 9223372036854875824,
+      "correct_approach_5mm": true,
+      "correct_approach_2mm": false,
+      "wrong_hole_approach": false,
+      "success": false,
+      "insertion_depth_mm": 0.0
+    },
+    {
+      "scene_id": "01-0017",
+      "variation": "Clearance",
+      "inference_seed": 9223372036854875825,
+      "correct_approach_5mm": true,
+      "correct_approach_2mm": true,
+      "wrong_hole_approach": false,
+      "success": false,
+      "insertion_depth_mm": 0.0
+    },
+    {
+      "scene_id": "01-0018",
+      "variation": "Clearance",
+      "inference_seed": 9223372036854875826,
+      "correct_approach_5mm": true,
+      "correct_approach_2mm": true,
+      "wrong_hole_approach": false,
+      "success": false,
+      "insertion_depth_mm": 0.0
+    },
+    {
+      "scene_id": "01-0019",
+      "variation": "Clearance",
+      "inference_seed": 9223372036854875827,
+      "correct_approach_5mm": true,
+      "correct_approach_2mm": true,
+      "wrong_hole_approach": false,
+      "success": false,
+      "insertion_depth_mm": 0.0
+    },
+    {
+      "scene_id": "02-0000",
+      "variation": "Friction",
+      "inference_seed": 9223372036854875808,
+      "correct_approach_5mm": true,
+      "correct_approach_2mm": true,
+      "wrong_hole_approach": false,
+      "success": false,
+      "insertion_depth_mm": 0.0
+    },
+    {
+      "scene_id": "02-0001",
+      "variation": "Friction",
+      "inference_seed": 9223372036854875809,
+      "correct_approach_5mm": true,
+      "correct_approach_2mm": true,
+      "wrong_hole_approach": false,
+      "success": false,
+      "insertion_depth_mm": 0.0
+    },
+    {
+      "scene_id": "02-0002",
+      "variation": "Friction",
+      "inference_seed": 9223372036854875810,
+      "correct_approach_5mm": true,
+      "correct_approach_2mm": true,
+      "wrong_hole_approach": false,
+      "success": false,
+      "insertion_depth_mm": 5.0234148874845275
+    },
+    {
+      "scene_id": "02-0003",
+      "variation": "Friction",
+      "inference_seed": 9223372036854875811,
+      "correct_approach_5mm": true,
+      "correct_approach_2mm": true,
+      "wrong_hole_approach": false,
+      "success": false,
+      "insertion_depth_mm": 0.0
+    },
+    {
+      "scene_id": "02-0004",
+      "variation": "Friction",
+      "inference_seed": 9223372036854875812,
+      "correct_approach_5mm": true,
+      "correct_approach_2mm": true,
+      "wrong_hole_approach": false,
+      "success": false,
+      "insertion_depth_mm": 0.0
+    },
+    {
+      "scene_id": "02-0005",
+      "variation": "Friction",
+      "inference_seed": 9223372036854875813,
+      "correct_approach_5mm": true,
+      "correct_approach_2mm": true,
+      "wrong_hole_approach": false,
+      "success": false,
+      "insertion_depth_mm": 12.727246625036944
+    },
+    {
+      "scene_id": "02-0006",
+      "variation": "Friction",
+      "inference_seed": 9223372036854875814,
+      "correct_approach_5mm": true,
+      "correct_approach_2mm": true,
+      "wrong_hole_approach": false,
+      "success": false,
+      "insertion_depth_mm": 0.0
+    },
+    {
+      "scene_id": "02-0007",
+      "variation": "Friction",
+      "inference_seed": 9223372036854875815,
+      "correct_approach_5mm": true,
+      "correct_approach_2mm": true,
+      "wrong_hole_approach": false,
+      "success": false,
+      "insertion_depth_mm": 0.0
+    },
+    {
+      "scene_id": "02-0008",
+      "variation": "Friction",
+      "inference_seed": 9223372036854875816,
+      "correct_approach_5mm": true,
+      "correct_approach_2mm": false,
+      "wrong_hole_approach": true,
+      "success": false,
+      "insertion_depth_mm": 0.0
+    },
+    {
+      "scene_id": "02-0009",
+      "variation": "Friction",
+      "inference_seed": 9223372036854875817,
+      "correct_approach_5mm": true,
+      "correct_approach_2mm": false,
+      "wrong_hole_approach": false,
+      "success": false,
+      "insertion_depth_mm": 0.0
+    },
+    {
+      "scene_id": "02-0010",
+      "variation": "Friction",
+      "inference_seed": 9223372036854875818,
+      "correct_approach_5mm": true,
+      "correct_approach_2mm": true,
+      "wrong_hole_approach": false,
+      "success": false,
+      "insertion_depth_mm": 0.0
+    },
+    {
+      "scene_id": "02-0011",
+      "variation": "Friction",
+      "inference_seed": 9223372036854875819,
+      "correct_approach_5mm": true,
+      "correct_approach_2mm": true,
+      "wrong_hole_approach": false,
+      "success": false,
+      "insertion_depth_mm": 2.035116097249285
+    },
+    {
+      "scene_id": "02-0012",
+      "variation": "Friction",
+      "inference_seed": 9223372036854875820,
+      "correct_approach_5mm": true,
+      "correct_approach_2mm": true,
+      "wrong_hole_approach": false,
+      "success": false,
+      "insertion_depth_mm": 6.537290286720149
+    },
+    {
+      "scene_id": "02-0013",
+      "variation": "Friction",
+      "inference_seed": 9223372036854875821,
+      "correct_approach_5mm": true,
+      "correct_approach_2mm": true,
+      "wrong_hole_approach": false,
+      "success": false,
+      "insertion_depth_mm": 0.0
+    },
+    {
+      "scene_id": "02-0014",
+      "variation": "Friction",
+      "inference_seed": 9223372036854875822,
+      "correct_approach_5mm": true,
+      "correct_approach_2mm": false,
+      "wrong_hole_approach": false,
+      "success": false,
+      "insertion_depth_mm": 0.0
+    },
+    {
+      "scene_id": "02-0015",
+      "variation": "Friction",
+      "inference_seed": 9223372036854875823,
+      "correct_approach_5mm": true,
+      "correct_approach_2mm": true,
+      "wrong_hole_approach": false,
+      "success": false,
+      "insertion_depth_mm": 0.0
+    },
+    {
+      "scene_id": "02-0016",
+      "variation": "Friction",
+      "inference_seed": 9223372036854875824,
+      "correct_approach_5mm": true,
+      "correct_approach_2mm": true,
+      "wrong_hole_approach": false,
+      "success": false,
+      "insertion_depth_mm": 12.359157078304507
+    },
+    {
+      "scene_id": "02-0017",
+      "variation": "Friction",
+      "inference_seed": 9223372036854875825,
+      "correct_approach_5mm": true,
+      "correct_approach_2mm": true,
+      "wrong_hole_approach": false,
+      "success": false,
+      "insertion_depth_mm": 0.0
+    },
+    {
+      "scene_id": "02-0018",
+      "variation": "Friction",
+      "inference_seed": 9223372036854875826,
+      "correct_approach_5mm": true,
+      "correct_approach_2mm": false,
+      "wrong_hole_approach": false,
+      "success": false,
+      "insertion_depth_mm": 0.0
+    },
+    {
+      "scene_id": "calibrated-00-0000",
+      "variation": "Calibrated actuators",
+      "inference_seed": 9223372036854875808,
+      "correct_approach_5mm": true,
+      "correct_approach_2mm": false,
+      "wrong_hole_approach": false,
+      "success": false,
+      "insertion_depth_mm": 0.0
+    },
+    {
+      "scene_id": "calibrated-00-0001",
+      "variation": "Calibrated actuators",
+      "inference_seed": 9223372036854875809,
+      "correct_approach_5mm": true,
+      "correct_approach_2mm": true,
+      "wrong_hole_approach": false,
+      "success": false,
+      "insertion_depth_mm": 2.155362526032663
+    },
+    {
+      "scene_id": "calibrated-00-0002",
+      "variation": "Calibrated actuators",
+      "inference_seed": 9223372036854875810,
+      "correct_approach_5mm": true,
+      "correct_approach_2mm": true,
+      "wrong_hole_approach": false,
+      "success": false,
+      "insertion_depth_mm": 3.207078188384685
+    },
+    {
+      "scene_id": "calibrated-00-0003",
+      "variation": "Calibrated actuators",
+      "inference_seed": 9223372036854875811,
+      "correct_approach_5mm": true,
+      "correct_approach_2mm": true,
+      "wrong_hole_approach": false,
+      "success": false,
+      "insertion_depth_mm": 0.0
+    },
+    {
+      "scene_id": "calibrated-00-0004",
+      "variation": "Calibrated actuators",
+      "inference_seed": 9223372036854875812,
+      "correct_approach_5mm": true,
+      "correct_approach_2mm": true,
+      "wrong_hole_approach": false,
+      "success": false,
+      "insertion_depth_mm": 0.0
+    },
+    {
+      "scene_id": "calibrated-00-0005",
+      "variation": "Calibrated actuators",
+      "inference_seed": 9223372036854875813,
+      "correct_approach_5mm": true,
+      "correct_approach_2mm": true,
+      "wrong_hole_approach": false,
+      "success": false,
+      "insertion_depth_mm": 4.15382979207107
+    },
+    {
+      "scene_id": "calibrated-00-0006",
+      "variation": "Calibrated actuators",
+      "inference_seed": 9223372036854875814,
+      "correct_approach_5mm": true,
+      "correct_approach_2mm": true,
+      "wrong_hole_approach": false,
+      "success": false,
+      "insertion_depth_mm": 0.0
+    },
+    {
+      "scene_id": "calibrated-00-0007",
+      "variation": "Calibrated actuators",
+      "inference_seed": 9223372036854875815,
+      "correct_approach_5mm": true,
+      "correct_approach_2mm": true,
+      "wrong_hole_approach": false,
+      "success": false,
+      "insertion_depth_mm": 0.0
+    },
+    {
+      "scene_id": "calibrated-00-0008",
+      "variation": "Calibrated actuators",
+      "inference_seed": 9223372036854875816,
+      "correct_approach_5mm": true,
+      "correct_approach_2mm": true,
+      "wrong_hole_approach": false,
+      "success": false,
+      "insertion_depth_mm": 3.22142824231024
+    },
+    {
+      "scene_id": "calibrated-00-0009",
+      "variation": "Calibrated actuators",
+      "inference_seed": 9223372036854875817,
+      "correct_approach_5mm": true,
+      "correct_approach_2mm": false,
+      "wrong_hole_approach": false,
+      "success": false,
+      "insertion_depth_mm": 0.0
+    },
+    {
+      "scene_id": "calibrated-00-0010",
+      "variation": "Calibrated actuators",
+      "inference_seed": 9223372036854875818,
+      "correct_approach_5mm": false,
+      "correct_approach_2mm": false,
+      "wrong_hole_approach": false,
+      "success": false,
+      "insertion_depth_mm": 0.0
+    },
+    {
+      "scene_id": "calibrated-00-0011",
+      "variation": "Calibrated actuators",
+      "inference_seed": 9223372036854875819,
+      "correct_approach_5mm": true,
+      "correct_approach_2mm": true,
+      "wrong_hole_approach": false,
+      "success": false,
+      "insertion_depth_mm": 0.0
+    },
+    {
+      "scene_id": "calibrated-00-0012",
+      "variation": "Calibrated actuators",
+      "inference_seed": 9223372036854875820,
+      "correct_approach_5mm": true,
+      "correct_approach_2mm": true,
+      "wrong_hole_approach": false,
+      "success": false,
+      "insertion_depth_mm": 0.0
+    },
+    {
+      "scene_id": "calibrated-00-0013",
+      "variation": "Calibrated actuators",
+      "inference_seed": 9223372036854875821,
+      "correct_approach_5mm": true,
+      "correct_approach_2mm": true,
+      "wrong_hole_approach": false,
+      "success": false,
+      "insertion_depth_mm": 2.546925153672799
+    },
+    {
+      "scene_id": "calibrated-00-0014",
+      "variation": "Calibrated actuators",
+      "inference_seed": 9223372036854875822,
+      "correct_approach_5mm": true,
+      "correct_approach_2mm": false,
+      "wrong_hole_approach": false,
+      "success": false,
+      "insertion_depth_mm": 0.0
+    },
+    {
+      "scene_id": "calibrated-00-0015",
+      "variation": "Calibrated actuators",
+      "inference_seed": 9223372036854875823,
+      "correct_approach_5mm": true,
+      "correct_approach_2mm": true,
+      "wrong_hole_approach": false,
+      "success": false,
+      "insertion_depth_mm": 0.0
+    },
+    {
+      "scene_id": "calibrated-00-0016",
+      "variation": "Calibrated actuators",
+      "inference_seed": 9223372036854875824,
+      "correct_approach_5mm": true,
+      "correct_approach_2mm": true,
+      "wrong_hole_approach": false,
+      "success": false,
+      "insertion_depth_mm": 0.0
+    },
+    {
+      "scene_id": "calibrated-00-0017",
+      "variation": "Calibrated actuators",
+      "inference_seed": 9223372036854875825,
+      "correct_approach_5mm": true,
+      "correct_approach_2mm": true,
+      "wrong_hole_approach": false,
+      "success": false,
+      "insertion_depth_mm": 0.0
+    },
+    {
+      "scene_id": "calibrated-00-0018",
+      "variation": "Calibrated actuators",
+      "inference_seed": 9223372036854875826,
+      "correct_approach_5mm": true,
+      "correct_approach_2mm": true,
+      "wrong_hole_approach": false,
+      "success": false,
+      "insertion_depth_mm": 0.0
+    },
+    {
+      "scene_id": "calibrated-00-0019",
+      "variation": "Calibrated actuators",
+      "inference_seed": 9223372036854875827,
+      "correct_approach_5mm": true,
+      "correct_approach_2mm": true,
+      "wrong_hole_approach": false,
+      "success": false,
+      "insertion_depth_mm": 0.0
+    },
+    {
+      "scene_id": "02-0019",
+      "variation": "Friction",
+      "inference_seed": 9223372036854875827,
+      "correct_approach_5mm": true,
+      "correct_approach_2mm": true,
+      "wrong_hole_approach": false,
+      "success": false,
+      "insertion_depth_mm": 0.0
+    },
+    {
+      "scene_id": "03-0000",
+      "variation": "Mass",
+      "inference_seed": 9223372036854875808,
+      "correct_approach_5mm": true,
+      "correct_approach_2mm": true,
+      "wrong_hole_approach": false,
+      "success": false,
+      "insertion_depth_mm": 18.955348648907364
+    },
+    {
+      "scene_id": "03-0001",
+      "variation": "Mass",
+      "inference_seed": 9223372036854875809,
+      "correct_approach_5mm": true,
+      "correct_approach_2mm": true,
+      "wrong_hole_approach": false,
+      "success": false,
+      "insertion_depth_mm": 0.0
+    },
+    {
+      "scene_id": "03-0002",
+      "variation": "Mass",
+      "inference_seed": 9223372036854875810,
+      "correct_approach_5mm": true,
+      "correct_approach_2mm": true,
+      "wrong_hole_approach": false,
+      "success": false,
+      "insertion_depth_mm": 0.0
+    },
+    {
+      "scene_id": "03-0003",
+      "variation": "Mass",
+      "inference_seed": 9223372036854875811,
+      "correct_approach_5mm": true,
+      "correct_approach_2mm": true,
+      "wrong_hole_approach": false,
+      "success": false,
+      "insertion_depth_mm": 0.0
+    },
+    {
+      "scene_id": "03-0004",
+      "variation": "Mass",
+      "inference_seed": 9223372036854875812,
+      "correct_approach_5mm": true,
+      "correct_approach_2mm": true,
+      "wrong_hole_approach": false,
+      "success": false,
+      "insertion_depth_mm": 0.0
+    },
+    {
+      "scene_id": "03-0005",
+      "variation": "Mass",
+      "inference_seed": 9223372036854875813,
+      "correct_approach_5mm": true,
+      "correct_approach_2mm": true,
+      "wrong_hole_approach": false,
+      "success": false,
+      "insertion_depth_mm": 4.791652320161773
+    },
+    {
+      "scene_id": "03-0006",
+      "variation": "Mass",
+      "inference_seed": 9223372036854875814,
+      "correct_approach_5mm": true,
+      "correct_approach_2mm": true,
+      "wrong_hole_approach": false,
+      "success": false,
+      "insertion_depth_mm": 0.0
+    },
+    {
+      "scene_id": "03-0007",
+      "variation": "Mass",
+      "inference_seed": 9223372036854875815,
+      "correct_approach_5mm": true,
+      "correct_approach_2mm": true,
+      "wrong_hole_approach": false,
+      "success": false,
+      "insertion_depth_mm": 0.0
+    },
+    {
+      "scene_id": "03-0008",
+      "variation": "Mass",
+      "inference_seed": 9223372036854875816,
+      "correct_approach_5mm": true,
+      "correct_approach_2mm": true,
+      "wrong_hole_approach": false,
+      "success": false,
+      "insertion_depth_mm": 2.2115728311787564
+    },
+    {
+      "scene_id": "03-0009",
+      "variation": "Mass",
+      "inference_seed": 9223372036854875817,
+      "correct_approach_5mm": true,
+      "correct_approach_2mm": true,
+      "wrong_hole_approach": false,
+      "success": false,
+      "insertion_depth_mm": 0.0
+    },
+    {
+      "scene_id": "03-0010",
+      "variation": "Mass",
+      "inference_seed": 9223372036854875818,
+      "correct_approach_5mm": true,
+      "correct_approach_2mm": false,
+      "wrong_hole_approach": false,
+      "success": false,
+      "insertion_depth_mm": 0.0
+    },
+    {
+      "scene_id": "03-0011",
+      "variation": "Mass",
+      "inference_seed": 9223372036854875819,
+      "correct_approach_5mm": true,
+      "correct_approach_2mm": true,
+      "wrong_hole_approach": false,
+      "success": false,
+      "insertion_depth_mm": 0.0
+    },
+    {
+      "scene_id": "03-0012",
+      "variation": "Mass",
+      "inference_seed": 9223372036854875820,
+      "correct_approach_5mm": true,
+      "correct_approach_2mm": false,
+      "wrong_hole_approach": false,
+      "success": false,
+      "insertion_depth_mm": 0.0
+    },
+    {
+      "scene_id": "03-0013",
+      "variation": "Mass",
+      "inference_seed": 9223372036854875821,
+      "correct_approach_5mm": true,
+      "correct_approach_2mm": true,
+      "wrong_hole_approach": false,
+      "success": false,
+      "insertion_depth_mm": 0.0
+    },
+    {
+      "scene_id": "03-0014",
+      "variation": "Mass",
+      "inference_seed": 9223372036854875822,
+      "correct_approach_5mm": true,
+      "correct_approach_2mm": false,
+      "wrong_hole_approach": false,
+      "success": false,
+      "insertion_depth_mm": 0.0
+    },
+    {
+      "scene_id": "03-0015",
+      "variation": "Mass",
+      "inference_seed": 9223372036854875823,
+      "correct_approach_5mm": true,
+      "correct_approach_2mm": true,
+      "wrong_hole_approach": false,
+      "success": false,
+      "insertion_depth_mm": 0.0
+    },
+    {
+      "scene_id": "03-0016",
+      "variation": "Mass",
+      "inference_seed": 9223372036854875824,
+      "correct_approach_5mm": true,
+      "correct_approach_2mm": true,
+      "wrong_hole_approach": false,
+      "success": false,
+      "insertion_depth_mm": 0.0
+    },
+    {
+      "scene_id": "03-0017",
+      "variation": "Mass",
+      "inference_seed": 9223372036854875825,
+      "correct_approach_5mm": true,
+      "correct_approach_2mm": true,
+      "wrong_hole_approach": false,
+      "success": false,
+      "insertion_depth_mm": 0.0
+    },
+    {
+      "scene_id": "03-0018",
+      "variation": "Mass",
+      "inference_seed": 9223372036854875826,
+      "correct_approach_5mm": true,
+      "correct_approach_2mm": true,
+      "wrong_hole_approach": false,
+      "success": false,
+      "insertion_depth_mm": 0.0
+    },
+    {
+      "scene_id": "03-0019",
+      "variation": "Mass",
+      "inference_seed": 9223372036854875827,
+      "correct_approach_5mm": true,
+      "correct_approach_2mm": true,
+      "wrong_hole_approach": false,
+      "success": false,
+      "insertion_depth_mm": 0.0
+    },
+    {
+      "scene_id": "04-0000",
+      "variation": "Peg start",
+      "inference_seed": 9223372036854875808,
+      "correct_approach_5mm": false,
+      "correct_approach_2mm": false,
+      "wrong_hole_approach": false,
+      "success": false,
+      "insertion_depth_mm": 0.0
+    },
+    {
+      "scene_id": "04-0001",
+      "variation": "Peg start",
+      "inference_seed": 9223372036854875809,
+      "correct_approach_5mm": false,
+      "correct_approach_2mm": false,
+      "wrong_hole_approach": false,
+      "success": false,
+      "insertion_depth_mm": 0.0
+    },
+    {
+      "scene_id": "04-0002",
+      "variation": "Peg start",
+      "inference_seed": 9223372036854875810,
+      "correct_approach_5mm": false,
+      "correct_approach_2mm": false,
+      "wrong_hole_approach": false,
+      "success": false,
+      "insertion_depth_mm": 0.0
+    },
+    {
+      "scene_id": "04-0003",
+      "variation": "Peg start",
+      "inference_seed": 9223372036854875811,
+      "correct_approach_5mm": false,
+      "correct_approach_2mm": false,
+      "wrong_hole_approach": false,
+      "success": false,
+      "insertion_depth_mm": 0.0
+    },
+    {
+      "scene_id": "04-0004",
+      "variation": "Peg start",
+      "inference_seed": 9223372036854875812,
+      "correct_approach_5mm": true,
+      "correct_approach_2mm": true,
+      "wrong_hole_approach": false,
+      "success": false,
+      "insertion_depth_mm": 12.73522544317036
+    },
+    {
+      "scene_id": "04-0005",
+      "variation": "Peg start",
+      "inference_seed": 9223372036854875813,
+      "correct_approach_5mm": false,
+      "correct_approach_2mm": false,
+      "wrong_hole_approach": false,
+      "success": false,
+      "insertion_depth_mm": 0.0
+    },
+    {
+      "scene_id": "04-0006",
+      "variation": "Peg start",
+      "inference_seed": 9223372036854875814,
+      "correct_approach_5mm": true,
+      "correct_approach_2mm": false,
+      "wrong_hole_approach": false,
+      "success": false,
+      "insertion_depth_mm": 0.0
+    },
+    {
+      "scene_id": "04-0007",
+      "variation": "Peg start",
+      "inference_seed": 9223372036854875815,
+      "correct_approach_5mm": false,
+      "correct_approach_2mm": false,
+      "wrong_hole_approach": false,
+      "success": false,
+      "insertion_depth_mm": 0.0
+    },
+    {
+      "scene_id": "04-0008",
+      "variation": "Peg start",
+      "inference_seed": 9223372036854875816,
+      "correct_approach_5mm": true,
+      "correct_approach_2mm": true,
+      "wrong_hole_approach": false,
+      "success": false,
+      "insertion_depth_mm": 6.308900107152318
+    },
+    {
+      "scene_id": "04-0009",
+      "variation": "Peg start",
+      "inference_seed": 9223372036854875817,
+      "correct_approach_5mm": true,
+      "correct_approach_2mm": true,
+      "wrong_hole_approach": false,
+      "success": false,
+      "insertion_depth_mm": 0.0
+    },
+    {
+      "scene_id": "04-0010",
+      "variation": "Peg start",
+      "inference_seed": 9223372036854875818,
+      "correct_approach_5mm": true,
+      "correct_approach_2mm": true,
+      "wrong_hole_approach": false,
+      "success": false,
+      "insertion_depth_mm": 11.939438264066162
+    },
+    {
+      "scene_id": "04-0011",
+      "variation": "Peg start",
+      "inference_seed": 9223372036854875819,
+      "correct_approach_5mm": true,
+      "correct_approach_2mm": true,
+      "wrong_hole_approach": false,
+      "success": false,
+      "insertion_depth_mm": 0.0
+    },
+    {
+      "scene_id": "04-0012",
+      "variation": "Peg start",
+      "inference_seed": 9223372036854875820,
+      "correct_approach_5mm": false,
+      "correct_approach_2mm": false,
+      "wrong_hole_approach": false,
+      "success": false,
+      "insertion_depth_mm": 0.0
+    },
+    {
+      "scene_id": "04-0013",
+      "variation": "Peg start",
+      "inference_seed": 9223372036854875821,
+      "correct_approach_5mm": false,
+      "correct_approach_2mm": false,
+      "wrong_hole_approach": false,
+      "success": false,
+      "insertion_depth_mm": 0.0
+    },
+    {
+      "scene_id": "04-0014",
+      "variation": "Peg start",
+      "inference_seed": 9223372036854875822,
+      "correct_approach_5mm": false,
+      "correct_approach_2mm": false,
+      "wrong_hole_approach": true,
+      "success": false,
+      "insertion_depth_mm": 0.0
+    },
+    {
+      "scene_id": "04-0015",
+      "variation": "Peg start",
+      "inference_seed": 9223372036854875823,
+      "correct_approach_5mm": true,
+      "correct_approach_2mm": true,
+      "wrong_hole_approach": false,
+      "success": false,
+      "insertion_depth_mm": 18.558340221361988
+    },
+    {
+      "scene_id": "04-0016",
+      "variation": "Peg start",
+      "inference_seed": 9223372036854875824,
+      "correct_approach_5mm": false,
+      "correct_approach_2mm": false,
+      "wrong_hole_approach": false,
+      "success": false,
+      "insertion_depth_mm": 0.0
+    },
+    {
+      "scene_id": "04-0017",
+      "variation": "Peg start",
+      "inference_seed": 9223372036854875825,
+      "correct_approach_5mm": false,
+      "correct_approach_2mm": false,
+      "wrong_hole_approach": false,
+      "success": false,
+      "insertion_depth_mm": 0.0
+    },
+    {
+      "scene_id": "04-0018",
+      "variation": "Peg start",
+      "inference_seed": 9223372036854875826,
+      "correct_approach_5mm": true,
+      "correct_approach_2mm": false,
+      "wrong_hole_approach": false,
+      "success": false,
+      "insertion_depth_mm": 0.0
+    },
+    {
+      "scene_id": "04-0019",
+      "variation": "Peg start",
+      "inference_seed": 9223372036854875827,
+      "correct_approach_5mm": false,
+      "correct_approach_2mm": false,
+      "wrong_hole_approach": false,
+      "success": false,
+      "insertion_depth_mm": 0.0
+    },
+    {
+      "scene_id": "05-0000",
+      "variation": "Fixture pose",
+      "inference_seed": 9223372036854875808,
+      "correct_approach_5mm": true,
+      "correct_approach_2mm": false,
+      "wrong_hole_approach": false,
+      "success": false,
+      "insertion_depth_mm": 2.0610580618568437
+    },
+    {
+      "scene_id": "05-0001",
+      "variation": "Fixture pose",
+      "inference_seed": 9223372036854875809,
+      "correct_approach_5mm": true,
+      "correct_approach_2mm": true,
+      "wrong_hole_approach": false,
+      "success": false,
+      "insertion_depth_mm": 0.0
+    },
+    {
+      "scene_id": "05-0002",
+      "variation": "Fixture pose",
+      "inference_seed": 9223372036854875810,
+      "correct_approach_5mm": true,
+      "correct_approach_2mm": true,
+      "wrong_hole_approach": true,
+      "success": false,
+      "insertion_depth_mm": 0.0
+    },
+    {
+      "scene_id": "05-0003",
+      "variation": "Fixture pose",
+      "inference_seed": 9223372036854875811,
+      "correct_approach_5mm": false,
+      "correct_approach_2mm": false,
+      "wrong_hole_approach": false,
+      "success": false,
+      "insertion_depth_mm": 0.0
+    },
+    {
+      "scene_id": "05-0004",
+      "variation": "Fixture pose",
+      "inference_seed": 9223372036854875812,
+      "correct_approach_5mm": false,
+      "correct_approach_2mm": false,
+      "wrong_hole_approach": true,
+      "success": false,
+      "insertion_depth_mm": 0.0
+    },
+    {
+      "scene_id": "05-0005",
+      "variation": "Fixture pose",
+      "inference_seed": 9223372036854875813,
+      "correct_approach_5mm": true,
+      "correct_approach_2mm": false,
+      "wrong_hole_approach": false,
+      "success": false,
+      "insertion_depth_mm": 0.0
+    },
+    {
+      "scene_id": "05-0006",
+      "variation": "Fixture pose",
+      "inference_seed": 9223372036854875814,
+      "correct_approach_5mm": true,
+      "correct_approach_2mm": false,
+      "wrong_hole_approach": false,
+      "success": false,
+      "insertion_depth_mm": 0.0
+    },
+    {
+      "scene_id": "05-0007",
+      "variation": "Fixture pose",
+      "inference_seed": 9223372036854875815,
+      "correct_approach_5mm": true,
+      "correct_approach_2mm": false,
+      "wrong_hole_approach": false,
+      "success": false,
+      "insertion_depth_mm": 0.0
+    },
+    {
+      "scene_id": "05-0008",
+      "variation": "Fixture pose",
+      "inference_seed": 9223372036854875816,
+      "correct_approach_5mm": true,
+      "correct_approach_2mm": true,
+      "wrong_hole_approach": false,
+      "success": false,
+      "insertion_depth_mm": 0.0
+    }
+  ],
+  "training_seconds": {
+    "output/part3/training/gpu_budget.json :: part3_seconds": 20420.92100000009,
+    "output/part3/training/gpu_budget.json :: residual_seconds": 25463.24478799996,
+    "output/part3/training/gpu_budget.json :: other_training_seconds": 0,
+    "output/part4_extended/compute/gpu_budget.json :: residual_seconds": 2106.1740000000573,
+    "output/part4_parallel_insertion/curriculum_progress.json :: active_training_seconds": 2400.0286490000435
+  },
+  "training_limit_seconds": 43200
+}

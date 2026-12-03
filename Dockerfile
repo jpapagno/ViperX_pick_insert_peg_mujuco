@@ -11,6 +11,8 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     python3 \
     python3-pip \
     python3-dev \
+    gcc \
+    libc6-dev \
     git \
     libgl1-mesa-glx \
     libgl1-mesa-dri \
@@ -30,30 +32,29 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 
 WORKDIR /workspace
 
-COPY requirements.txt requirements-part2.txt requirements-part3.txt ./
+COPY requirements.txt ./
 ARG INSTALL_PART2=false
 ARG INSTALL_PART3=false
-RUN pip3 install --no-cache-dir --upgrade pip && \
+RUN pip3 install --no-cache-dir uv && \
+    uv venv --python 3.12 /opt/viperx && \
     if [ "$INSTALL_PART3" = "true" ]; then \
-      pip3 install --no-cache-dir uv && \
-      uv venv --python 3.12 /opt/part3 && \
-      uv pip install --no-cache --python /opt/part3/bin/python --torch-backend cu128 \
-        -r requirements-part3.txt; \
-    elif [ "$INSTALL_PART2" = "true" ]; then \
-      apt-get update && apt-get install -y --no-install-recommends gcc libc6-dev && \
-      rm -rf /var/lib/apt/lists/* && \
-      pip3 install --no-cache-dir uv && \
-      uv venv --python 3.12 /opt/part2 && \
-      uv pip install --no-cache --python /opt/part2/bin/python --torch-backend cpu \
-        -r requirements-part2.txt && \
-      printf '#!/bin/sh\nexec /opt/part2/bin/python "$@"\n' > /usr/local/bin/part2-python && \
-      chmod +x /usr/local/bin/part2-python; \
+      torch_backend=cu128; \
+      ln -s /opt/viperx /opt/part3; \
     else \
-      pip3 install --no-cache-dir -r requirements.txt; \
-    fi
+      torch_backend=cpu; \
+      if [ "$INSTALL_PART2" = "true" ]; then \
+        ln -s /opt/viperx/bin/python /usr/local/bin/part2-python; \
+      fi; \
+    fi && \
+    uv pip install --no-cache --python /opt/viperx/bin/python \
+      --torch-backend "$torch_backend" -r requirements.txt
 
-COPY sim_params.yaml train_config.yaml pipeline_config.yaml ./
+ENV PATH="/opt/viperx/bin:${PATH}"
+
+COPY sim_params.yaml ./
+COPY configs ./configs
 COPY docs/part3/evaluation_config.yaml ./docs/part3/
+COPY docs/part3/paired_instructions.yaml ./docs/part3/
 COPY docs/part5/language_trials.yaml ./docs/part5/
 COPY docs/part6_variations.yaml ./docs/
 COPY src ./src

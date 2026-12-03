@@ -1,0 +1,1340 @@
+{
+  "duration": 118,
+  "fps": 30,
+  "metrics": {
+    "n": 129,
+    "planned": 280,
+    "stamp": "2026-12-03 22:11 UTC",
+    "budget": "14.00",
+    "over": "2.00",
+    "total": 300,
+    "triplets": 97,
+    "five": "113/129",
+    "five_pct": "87.6%",
+    "five_bar": 0.875968992248062,
+    "two": "89/129",
+    "two_pct": "69.0%",
+    "two_bar": 0.689922480620155,
+    "wrong": "4/129",
+    "wrong_pct": "3.1%",
+    "wrong_bar": 0.031007751937984496,
+    "entry": "26/129",
+    "entry_pct": "20.2%",
+    "entry_bar": 0.20155038759689922,
+    "official": "0/129",
+    "official_pct": "0.0%",
+    "official_bar": 0.0
+  },
+  "scenes": [
+    {
+      "section": "The task",
+      "duration": 10,
+      "shots": [
+        {
+          "title": "Language-Conditioned Peg Insertion",
+          "duration": 10,
+          "narration": "For this project, I built a language-conditioned peg insertion environment for the Viper X three hundred S using MuJoCo.",
+          "media": [
+            {
+              "source": "docs/figures/scripted-demonstrator.mp4",
+              "rect": [
+                65,
+                236,
+                960,
+                720
+              ],
+              "start": 0,
+              "end": 17.84,
+              "label": "Scripted demonstrator · successful insertion"
+            }
+          ],
+          "text": [
+            [
+              1110,
+              280,
+              30,
+              "blue",
+              "ViperX 300S · MuJoCo · SmolVLA",
+              true,
+              null
+            ],
+            [
+              1110,
+              390,
+              24,
+              "muted",
+              "TASK INSTRUCTION",
+              true,
+              null
+            ],
+            [
+              1110,
+              440,
+              57,
+              "white",
+              "“Insert the peg into the middle hole.”",
+              true,
+              730
+            ],
+            [
+              1110,
+              680,
+              76,
+              "green",
+              "≤15 N",
+              true,
+              null
+            ],
+            [
+              1110,
+              783,
+              31,
+              "muted",
+              "Peak peg–fixture normal force\nthroughout the episode.",
+              false,
+              730
+            ]
+          ],
+          "transition": "cut"
+        }
+      ]
+    },
+    {
+      "section": "Simulation engineering",
+      "duration": 20,
+      "shots": [
+        {
+          "title": "Modeling the hole geometry",
+          "duration": 5,
+          "narration": "I chose MuJoCo for compute efficiency and the supplied robot asset.",
+          "media": [
+            {
+              "source": "docs/figures/collision-geometry-approximation.png",
+              "rect": [
+                65,
+                269,
+                1050,
+                597
+              ],
+              "label": "Tangent-facet collision model",
+              "enlarge": true
+            }
+          ],
+          "text": [
+            [
+              1175,
+              313,
+              47,
+              "blue",
+              "8 facets",
+              true,
+              700
+            ],
+            [
+              1175,
+              375,
+              29,
+              "muted",
+              "0.906 mm max. radial error at an 11 mm radius",
+              false,
+              700
+            ],
+            [
+              1175,
+              503,
+              47,
+              "green",
+              "64 facets per hole",
+              true,
+              700
+            ],
+            [
+              1175,
+              565,
+              29,
+              "muted",
+              "≈0.013 mm max. radial error at the same radius",
+              false,
+              700
+            ]
+          ],
+          "transition": "fade"
+        },
+        {
+          "title": "Grasp depth changed retention",
+          "duration": 7,
+          "narration": "A five millimeter deeper grasp cut slip under the same axial load.",
+          "media": [
+            {
+              "source": "docs/figures/gripper-validation-original.mp4",
+              "rect": [
+                65,
+                265,
+                520,
+                390
+              ],
+              "start": 5,
+              "end": 9.84,
+              "label": "15 mm grasp depth"
+            },
+            {
+              "source": "docs/figures/gripper-validation-lower.mp4",
+              "rect": [
+                615,
+                265,
+                520,
+                390
+              ],
+              "start": 5,
+              "end": 9.84,
+              "label": "20 mm grasp depth"
+            }
+          ],
+          "text": [
+            [
+              1195,
+              290,
+              48,
+              "amber",
+              "55.964 mm",
+              true,
+              700
+            ],
+            [
+              1195,
+              348,
+              29,
+              "muted",
+              "Original peak peg displacement",
+              false,
+              700
+            ],
+            [
+              1195,
+              438,
+              48,
+              "green",
+              "0.067 mm",
+              true,
+              700
+            ],
+            [
+              1195,
+              496,
+              29,
+              "muted",
+              "Deeper-grasp peak displacement",
+              false,
+              700
+            ],
+            [
+              1195,
+              586,
+              48,
+              "blue",
+              "15 N for 2 s",
+              true,
+              700
+            ],
+            [
+              1195,
+              644,
+              29,
+              "muted",
+              "Same axial load and gripper gain",
+              false,
+              700
+            ],
+            [
+              65,
+              762,
+              39,
+              "white",
+              "One nominal retention trial per grasp depth.",
+              true,
+              null
+            ]
+          ],
+          "transition": "cut"
+        },
+        {
+          "title": "From 0/60 to 60/60 compliant insertions",
+          "duration": 8,
+          "narration": "Orientation feedback and extra settling helped take my controller from zero to sixty compliant insertions in sixty randomized trials.",
+          "media": [
+            {
+              "source": "docs/figures/demonstrator-ablation.png",
+              "rect": [
+                65,
+                255,
+                955,
+                594
+              ],
+              "label": "Cumulative controller ablation",
+              "enlarge": true
+            },
+            {
+              "source": "docs/figures/scripted-demonstrator.mp4",
+              "rect": [
+                1105,
+                310,
+                720,
+                540
+              ],
+              "start": 9.7,
+              "end": 17.84,
+              "label": "Final scripted controller"
+            }
+          ],
+          "text": [
+            [
+              65,
+              935,
+              33,
+              "green",
+              "60 matched randomized-physics trials per variant",
+              true,
+              null
+            ]
+          ],
+          "transition": "cut",
+          "title_size": 61
+        }
+      ]
+    },
+    {
+      "section": "Dataset engineering",
+      "duration": 15,
+      "shots": [
+        {
+          "title": "300 successful demonstrations",
+          "duration": 5,
+          "narration": "I collected three hundred successful demonstrations, one hundred per hole.",
+          "media": [
+            {
+              "source": "output/part2/training/dataset/videos/observation.images.front/chunk-000/file-000.mp4",
+              "rect": [
+                65,
+                292,
+                824,
+                618
+              ],
+              "start": 75.22,
+              "end": 88.52,
+              "label": "Front camera",
+              "episode": "000004",
+              "episode_offset": [
+                3.5,
+                16.8
+              ]
+            },
+            {
+              "source": "output/part2/training/dataset/videos/observation.images.wrist/chunk-000/file-000.mp4",
+              "rect": [
+                1031,
+                292,
+                824,
+                618
+              ],
+              "start": 75.22,
+              "end": 88.52,
+              "label": "Wrist camera",
+              "episode": "000004",
+              "episode_offset": [
+                3.5,
+                16.8
+              ]
+            }
+          ],
+          "text": [],
+          "transition": "fade",
+          "subhead": "Physics-only randomization · middle hole · 100 accepted demonstrations per target"
+        },
+        {
+          "title": "Randomized across physics and appearance",
+          "duration": 5,
+          "narration": "Ninety percent varied physics, appearance, or both.",
+          "media": [
+            {
+              "source": "output/part2/training/dataset/videos/observation.images.front/chunk-000/file-000.mp4",
+              "rect": [
+                65,
+                292,
+                824,
+                618
+              ],
+              "start": 200.28,
+              "end": 212.88,
+              "label": "Front camera",
+              "episode": "000011",
+              "episode_offset": [
+                4.1,
+                16.7
+              ]
+            },
+            {
+              "source": "output/part2/training/dataset/videos/observation.images.wrist/chunk-000/file-000.mp4",
+              "rect": [
+                1031,
+                292,
+                824,
+                618
+              ],
+              "start": 200.28,
+              "end": 212.88,
+              "label": "Wrist camera",
+              "episode": "000011",
+              "episode_offset": [
+                4.1,
+                16.7
+              ]
+            }
+          ],
+          "text": [],
+          "transition": "cut",
+          "subhead": "Visual-only randomization · right hole · lighting, textures, camera pose and distractors",
+          "title_size": 60
+        },
+        {
+          "title": "97 matched scene triplets",
+          "duration": 5,
+          "narration": "Matched scenes helped teach the policy to use the instruction to choose its destination.",
+          "media": [
+            {
+              "source": "output/part2/training/dataset/videos/observation.images.front/chunk-000/file-000.mp4",
+              "rect": [
+                65,
+                290,
+                816,
+                612
+              ],
+              "start": 325.14,
+              "end": 338.94,
+              "label": "Combined randomization · front camera",
+              "episode": "000018",
+              "episode_offset": [
+                4,
+                17.8
+              ]
+            }
+          ],
+          "text": [
+            [
+              954,
+              302,
+              39,
+              "white",
+              "Dataset composition · 90% randomized",
+              true,
+              null
+            ],
+            [
+              954,
+              826,
+              31,
+              "muted",
+              "Same initial scene. Three different target instructions.",
+              false,
+              880
+            ],
+            [
+              954,
+              392,
+              29,
+              "white",
+              "Nominal",
+              true,
+              null
+            ],
+            [
+              1600,
+              392,
+              29,
+              "blue",
+              "30 / 300",
+              true,
+              null
+            ],
+            [
+              954,
+              487,
+              29,
+              "white",
+              "Physics only",
+              true,
+              null
+            ],
+            [
+              1600,
+              487,
+              29,
+              "blue",
+              "60 / 300",
+              true,
+              null
+            ],
+            [
+              954,
+              582,
+              29,
+              "white",
+              "Visual only",
+              true,
+              null
+            ],
+            [
+              1600,
+              582,
+              29,
+              "blue",
+              "60 / 300",
+              true,
+              null
+            ],
+            [
+              954,
+              677,
+              29,
+              "white",
+              "Combined",
+              true,
+              null
+            ],
+            [
+              1600,
+              677,
+              29,
+              "blue",
+              "150 / 300",
+              true,
+              null
+            ]
+          ],
+          "transition": "cut",
+          "bars": [
+            [
+              954,
+              433,
+              800,
+              13,
+              0.2,
+              "blue"
+            ],
+            [
+              954,
+              528,
+              800,
+              13,
+              0.4,
+              "blue"
+            ],
+            [
+              954,
+              623,
+              800,
+              13,
+              0.4,
+              "blue"
+            ],
+            [
+              954,
+              718,
+              800,
+              13,
+              1.0,
+              "blue"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "section": "SmolVLA and learned behavior",
+      "duration": 25,
+      "shots": [
+        {
+          "title": "Adapting SmolVLA to the ViperX",
+          "duration": 7,
+          "narration": "I froze the vision-language backbone, tuned the action expert, and adapted the policy to seven state values and seven action values.",
+          "media": [
+            {
+              "source": "docs/figures/policy-architecture.png",
+              "rect": [
+                65,
+                260,
+                1070,
+                610
+              ],
+              "label": "Project architecture diagram",
+              "enlarge": true
+            }
+          ],
+          "text": [
+            [
+              1190,
+              308,
+              48,
+              "blue",
+              "Frozen",
+              true,
+              700
+            ],
+            [
+              1190,
+              366,
+              29,
+              "muted",
+              "Pretrained vision-language backbone",
+              false,
+              700
+            ],
+            [
+              1190,
+              459,
+              48,
+              "green",
+              "Fine-tuned",
+              true,
+              700
+            ],
+            [
+              1190,
+              517,
+              29,
+              "muted",
+              "Action expert and projections",
+              false,
+              700
+            ],
+            [
+              1190,
+              610,
+              48,
+              "white",
+              "7 + 7",
+              true,
+              700
+            ],
+            [
+              1190,
+              668,
+              29,
+              "muted",
+              "State and absolute action targets",
+              false,
+              700
+            ]
+          ],
+          "transition": "fade"
+        },
+        {
+          "title": "Same scene, three instructions",
+          "duration": 11,
+          "narration": "I selected the checkpoint at about a hundred and nine thousand steps, executing five actions before replanning.",
+          "media": [
+            {
+              "source": "output/part3/evaluation/action_chunking/videos/h5/left-73021001.mp4",
+              "rect": [
+                65,
+                315,
+                570,
+                428
+              ],
+              "start": 0,
+              "end": 15.5,
+              "label": "“Insert the peg into the left hole.”"
+            },
+            {
+              "source": "output/part3/evaluation/action_chunking/videos/h5/middle-73021001.mp4",
+              "rect": [
+                670,
+                315,
+                570,
+                428
+              ],
+              "start": 0,
+              "end": 15.5,
+              "label": "“Insert the peg into the middle hole.”"
+            },
+            {
+              "source": "output/part3/evaluation/action_chunking/videos/h5/right-73021001.mp4",
+              "rect": [
+                1275,
+                315,
+                570,
+                428
+              ],
+              "start": 0,
+              "end": 15.5,
+              "label": "“Insert the peg into the right hole.”"
+            }
+          ],
+          "text": [
+            [
+              65,
+              850,
+              37,
+              "blue",
+              "109,477 optimizer steps  ·  execution horizon 5",
+              true,
+              null
+            ],
+            [
+              65,
+              913,
+              28,
+              "muted",
+              "Frozen SmolVLA · archived checkpoint comparison · matched scene seed 73021001",
+              false,
+              null
+            ]
+          ],
+          "transition": "cut",
+          "subhead": "Frozen policy rollouts synchronized from the same initial scene"
+        },
+        {
+          "title": "Learned targeting, limited insertion",
+          "duration": 7,
+          "narration": "In the interim robustness evaluation, {five_pct} approached the instructed hole within five millimeters.",
+          "media": [],
+          "text": [
+            [
+              65,
+              895,
+              28,
+              "muted",
+              "Official insertion requires ≥20 mm in the named hole within 30 s, with peak force ≤15 N and no wrong-hole insertion.",
+              false,
+              null
+            ],
+            [
+              72,
+              315,
+              36,
+              "white",
+              "Correct approach ≤5 mm",
+              true,
+              null
+            ],
+            [
+              700,
+              311,
+              47,
+              "green",
+              "{five}",
+              true,
+              null
+            ],
+            [
+              930,
+              321,
+              30,
+              "muted",
+              "{five_pct}",
+              true,
+              null
+            ],
+            [
+              72,
+              421,
+              36,
+              "white",
+              "Correct approach ≤2 mm",
+              true,
+              null
+            ],
+            [
+              700,
+              417,
+              47,
+              "blue",
+              "{two}",
+              true,
+              null
+            ],
+            [
+              930,
+              427,
+              30,
+              "muted",
+              "{two_pct}",
+              true,
+              null
+            ],
+            [
+              72,
+              527,
+              36,
+              "white",
+              "Shallow target entry ≥2 mm",
+              true,
+              null
+            ],
+            [
+              700,
+              523,
+              47,
+              "blue",
+              "{entry}",
+              true,
+              null
+            ],
+            [
+              930,
+              533,
+              30,
+              "muted",
+              "{entry_pct}",
+              true,
+              null
+            ],
+            [
+              72,
+              633,
+              36,
+              "white",
+              "Official insertion",
+              true,
+              null
+            ],
+            [
+              700,
+              629,
+              47,
+              "amber",
+              "{official}",
+              true,
+              null
+            ],
+            [
+              930,
+              639,
+              30,
+              "muted",
+              "{official_pct}",
+              true,
+              null
+            ],
+            [
+              72,
+              739,
+              36,
+              "white",
+              "Wrong-hole approach",
+              true,
+              null
+            ],
+            [
+              700,
+              735,
+              47,
+              "amber",
+              "{wrong}",
+              true,
+              null
+            ],
+            [
+              930,
+              745,
+              30,
+              "muted",
+              "{wrong_pct}",
+              true,
+              null
+            ]
+          ],
+          "transition": "cut",
+          "subhead": "INTERIM · Part 6 robustness · {n}/{planned} scored · {stamp}",
+          "bars": [
+            [
+              1150,
+              338,
+              665,
+              20,
+              "{five_bar}",
+              "green"
+            ],
+            [
+              1150,
+              444,
+              665,
+              20,
+              "{two_bar}",
+              "blue"
+            ],
+            [
+              1150,
+              550,
+              665,
+              20,
+              "{entry_bar}",
+              "blue"
+            ],
+            [
+              1150,
+              656,
+              665,
+              20,
+              "{official_bar}",
+              "amber"
+            ],
+            [
+              1150,
+              762,
+              665,
+              20,
+              "{wrong_bar}",
+              "amber"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "section": "Insertion bottleneck",
+      "duration": 25,
+      "shots": [
+        {
+          "title": "Reaching the hole was easier than inserting",
+          "duration": 8,
+          "narration": "The policy reached the target, but precise alignment remained the bottleneck. This middle-hole attempt ended with zero entry.",
+          "media": [
+            {
+              "source": "output/part3/evaluation/action_chunking/videos/h5/middle-73021001.mp4",
+              "rect": [
+                65,
+                285,
+                1016,
+                572
+              ],
+              "start": 8.2,
+              "end": 16.2,
+              "label": "Frozen SmolVLA · middle-hole failure · zoomed replay",
+              "crop": "416:234:110:105"
+            }
+          ],
+          "text": [
+            [
+              1150,
+              357,
+              48,
+              "amber",
+              "0 mm",
+              true,
+              700
+            ],
+            [
+              1150,
+              415,
+              29,
+              "muted",
+              "Recorded maximum insertion depth",
+              false,
+              700
+            ],
+            [
+              1150,
+              526,
+              48,
+              "muted",
+              "Timeout",
+              true,
+              700
+            ],
+            [
+              1150,
+              584,
+              29,
+              "muted",
+              "Frozen policy retained the peg",
+              false,
+              700
+            ]
+          ],
+          "transition": "fade",
+          "title_size": 62
+        },
+        {
+          "title": "Gating protected the grasp",
+          "duration": 8,
+          "narration": "The ungated residual disrupted grasping. I gated corrections to insertion, then simplified the reward around depth and force.",
+          "media": [
+            {
+              "source": "output/part4_policy_videos/simplified-hour03-left-04.mp4",
+              "rect": [
+                65,
+                275,
+                800,
+                600
+              ],
+              "start": 8.5,
+              "end": 17.5,
+              "label": "Learned residual replay · force-limit failure"
+            }
+          ],
+          "text": [
+            [
+              927,
+              299,
+              38,
+              "amber",
+              "Ungated residual",
+              true,
+              null
+            ],
+            [
+              927,
+              355,
+              31,
+              "muted",
+              "0/15 grasps retained",
+              false,
+              null
+            ],
+            [
+              927,
+              440,
+              38,
+              "green",
+              "Insertion-gated residual",
+              true,
+              null
+            ],
+            [
+              927,
+              496,
+              31,
+              "muted",
+              "15/15 grasps retained",
+              false,
+              null
+            ],
+            [
+              927,
+              583,
+              38,
+              "blue",
+              "Simplified insertion reward",
+              true,
+              null
+            ],
+            [
+              927,
+              639,
+              31,
+              "muted",
+              "Depth and force",
+              false,
+              null
+            ],
+            [
+              927,
+              747,
+              26,
+              "muted",
+              "VLA remains active. Corrections limited to ±0.03 rad per joint.",
+              false,
+              850
+            ]
+          ],
+          "transition": "cut"
+        },
+        {
+          "title": "What bounded corrections could achieve",
+          "duration": 9,
+          "narration": "The privileged oracle showed the bound allowed insertion. My learned residual managed two successes, but later checkpoints did not repeat them.",
+          "media": [
+            {
+              "source": "output/part4_extended/demonstrator_oracle/D2/videos/middle-73021001.mp4",
+              "rect": [
+                65,
+                280,
+                720,
+                540
+              ],
+              "start": 8,
+              "end": 17.5,
+              "label": "Bounded demonstrator oracle · privileged replay"
+            }
+          ],
+          "text": [
+            [
+              844,
+              288,
+              27,
+              "muted",
+              "ARCHIVED MATCHED TRIALS · COMPLIANT INSERTIONS",
+              true,
+              null
+            ],
+            [
+              844,
+              872,
+              28,
+              "amber",
+              "Both oracles use privileged simulation feedback.",
+              true,
+              null
+            ],
+            [
+              844,
+              919,
+              26,
+              "muted",
+              "Diagnostic controllers · ±0.03 rad per arm joint",
+              false,
+              null
+            ],
+            [
+              844,
+              376,
+              33,
+              "white",
+              "Frozen VLA",
+              true,
+              null
+            ],
+            [
+              1685,
+              363,
+              52,
+              "muted",
+              "0/15",
+              true,
+              null
+            ],
+            [
+              844,
+              486,
+              33,
+              "white",
+              "Best observed learned residual",
+              true,
+              null
+            ],
+            [
+              1685,
+              473,
+              52,
+              "amber",
+              "2/15",
+              true,
+              null
+            ],
+            [
+              844,
+              596,
+              33,
+              "white",
+              "Bounded Jacobian oracle",
+              true,
+              null
+            ],
+            [
+              1685,
+              583,
+              52,
+              "blue",
+              "1/15",
+              true,
+              null
+            ],
+            [
+              844,
+              706,
+              33,
+              "white",
+              "Bounded demonstrator oracle",
+              true,
+              null
+            ],
+            [
+              1685,
+              693,
+              52,
+              "blue",
+              "13/15",
+              true,
+              null
+            ]
+          ],
+          "transition": "cut",
+          "title_size": 63
+        }
+      ]
+    },
+    {
+      "section": "Limitations and next steps",
+      "duration": 23,
+      "shots": [
+        {
+          "title": "What the simulation covers",
+          "duration": 8,
+          "narration": "I expect alignment and contact to break first on hardware because tracking, camera calibration, and friction will differ.",
+          "media": [
+            {
+              "source": "output/part2/training/dataset/videos/observation.images.front/chunk-000/file-000.mp4",
+              "rect": [
+                65,
+                285,
+                780,
+                584
+              ],
+              "start": 271.72,
+              "end": 284.92,
+              "label": "Scripted demonstration · combined randomization",
+              "episode": "000015",
+              "episode_offset": [
+                4.5,
+                17.7
+              ]
+            }
+          ],
+          "text": [
+            [
+              922,
+              272,
+              38,
+              "blue",
+              "Modeled in MuJoCo",
+              true,
+              null
+            ],
+            [
+              922,
+              340,
+              30,
+              "white",
+              "Robot kinematics and fixture geometry\nContact forces and friction\nFront and wrist RGB observations\nControlled domain randomization",
+              false,
+              null
+            ],
+            [
+              922,
+              596,
+              38,
+              "amber",
+              "Still unverified on hardware",
+              true,
+              null
+            ],
+            [
+              922,
+              664,
+              30,
+              "white",
+              "Actuator tracking, contact and friction\nCamera calibration and uncertainty\nSustained real-time inference\nDeployment on a physical 8 GB GPU",
+              false,
+              null
+            ]
+          ],
+          "transition": "fade"
+        },
+        {
+          "title": "Priorities for another week",
+          "duration": 10,
+          "narration": "I would collect targeted insertion demos, validate residual learning, calibrate the real arm, and optimize inference. Training used fourteen GPU hours, two over budget.",
+          "media": [
+            {
+              "source": "output/part2/training/dataset/videos/observation.images.wrist/chunk-000/file-000.mp4",
+              "rect": [
+                65,
+                285,
+                780,
+                584
+              ],
+              "start": 325.84,
+              "end": 338.84,
+              "label": "Scripted demonstration · wrist camera",
+              "episode": "000018",
+              "episode_offset": [
+                4.7,
+                17.7
+              ]
+            }
+          ],
+          "text": [
+            [
+              922,
+              307,
+              34,
+              "white",
+              "Targeted near-rim insertion demonstrations\nSmall, controlled residual-learning tests\nReal-arm actuator calibration\nInference optimization",
+              true,
+              null
+            ],
+            [
+              922,
+              659,
+              59,
+              "amber",
+              "{budget} GPU-hours",
+              true,
+              null
+            ],
+            [
+              922,
+              751,
+              34,
+              "muted",
+              "Total logged training · {over} over the 12-hour budget",
+              false,
+              865
+            ]
+          ],
+          "transition": "cut"
+        },
+        {
+          "title": "ViperX peg insertion",
+          "duration": 5,
+          "narration": "",
+          "media": [
+            {
+              "source": "docs/figures/scripted-demonstrator.mp4",
+              "rect": [
+                65,
+                265,
+                800,
+                600
+              ],
+              "start": 11.8,
+              "end": 17.84,
+              "label": "Scripted demonstrator · successful insertion"
+            }
+          ],
+          "text": [
+            [
+              938,
+              382,
+              48,
+              "green",
+              "Reliable simulation.",
+              true,
+              null
+            ],
+            [
+              938,
+              481,
+              48,
+              "blue",
+              "Strong learned targeting.",
+              true,
+              null
+            ],
+            [
+              938,
+              580,
+              48,
+              "amber",
+              "Precision insertion\nremains the challenge.",
+              true,
+              null
+            ]
+          ],
+          "transition": "cut",
+          "title_size": 60
+        }
+      ]
+    }
+  ]
+}

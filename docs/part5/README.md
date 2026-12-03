@@ -17,7 +17,7 @@ Use one fixed checkpoint and execution horizon for the entire comparison. From t
 ```powershell
 $py = 'output/part3/venv/Scripts/python.exe'
 & $py src/evaluate.py --variations docs/part5/language_trials.yaml --episodes 2 --policy final --output output/part5/final
-& $py -X utf8 src/report_language.py output/part5/final
+& $py -X utf8 -m src.language_generalization.report_language output/part5/final
 ```
 
 `--policy final` uses the pipeline's selected policy. To evaluate a specific VLA checkpoint, use `--policy vla --checkpoint <path>` and a separate output directory. Use `--resume` with the original options and checkpoint to continue an interrupted rollout.

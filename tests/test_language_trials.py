@@ -9,14 +9,14 @@ from unittest.mock import Mock
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "src"))
+sys.path.insert(0, str(ROOT))
 
-from environment import Environment
-from evaluate import EpisodeScore, learned_trial
-from instructions import TRAINING_INSTRUCTIONS
-from randomization import compile_scene
-from report_language import TIERS, comparison
-from stress_test import plan
+from src.demonstrator.environment import Environment
+from src.stress_testing.evaluate import EpisodeScore, learned_trial
+from src.episode_generation.instructions import TRAINING_INSTRUCTIONS
+from src.episode_generation.randomization import compile_scene
+from src.language_generalization.report_language import TIERS, comparison
+from src.stress_testing.stress_test import plan
 
 
 class LanguageTrialSmoke(unittest.TestCase):

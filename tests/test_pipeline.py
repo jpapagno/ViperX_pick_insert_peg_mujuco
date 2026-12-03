@@ -11,31 +11,50 @@ from unittest.mock import patch
 import numpy as np
 import torch
 import yaml
+from filelock import FileLock
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "src"))
+sys.path.insert(0, str(ROOT))
 
-from environment import Environment
-from checkpoint_rollout import RolloutScore
-from evaluate import learned_trial
-from oracle_residual import OraclePolicy
-from pipeline_metrics import compare
-from randomization import compile_scene, NOMINAL
-from residual import (Actor, BOUND, HIGH, LOW, OBSERVATION_SIZE, InsertionReward, Replay,
+from src.paths import PART4_CONFIG_DIR, PIPELINE_CONFIG
+from src.demonstrator.environment import Environment
+from src.vla_fine_tuning.checkpoint_rollout import RolloutScore
+from src.stress_testing.evaluate import learned_trial
+from src.insertion_learning.oracle_residual import OraclePolicy
+from src.insertion_learning.pipeline_metrics import compare
+from src.episode_generation.randomization import compile_scene, NOMINAL
+from src.insertion_learning.residual import (Actor, BOUND, HIGH, LOW, OBSERVATION_SIZE, InsertionReward, Replay,
                       ResidualController, SAC, base_identity, closed_segment_reward, load_controller,
                       observation_size, reward, reward_state, save_checkpoint)
-from robot import ARM_JOINTS
-from run_pipeline import Pipeline, part3_active, residual_remaining
-from stress_test import classify, plan, report
+from src.demonstrator.robot import ARM_JOINTS
+from src.insertion_learning.run_pipeline import Pipeline, part3_active, residual_remaining
+from src.stress_testing.stress_test import classify, evaluate_cli, plan, report
 
 
-CONFIG = yaml.safe_load((ROOT / "pipeline_config.yaml").read_text(encoding="utf-8"))
-SIMPLE = yaml.safe_load((ROOT / "insertion_gated_simple_reward.yaml").read_text(encoding="utf-8"))
+CONFIG = yaml.safe_load((PIPELINE_CONFIG).read_text(encoding="utf-8"))
+SIMPLE = yaml.safe_load((PART4_CONFIG_DIR / "insertion_gated_simple_reward.yaml").read_text(encoding="utf-8"))
 
 
 class PipelineSmoke(unittest.TestCase):
+    def test_busy_gpu_leaves_evaluation_output_retryable(self):
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            args = SimpleNamespace(
+                output=root / "evaluation", variations=root / "variations.yaml", episodes=1,
+                checkpoint=root / "checkpoint", residual_checkpoint=None, execution_horizon=None,
+                policy="vla", resume=False, device="cuda",
+            )
+            lock_path = root / "output/part3/.gpu-supervisor.lock"
+            lock_path.parent.mkdir(parents=True)
+            with FileLock(lock_path), patch("src.vla_fine_tuning.train.ROOT", root), patch(
+                "src.stress_testing.stress_test.plan", return_value=[]
+            ):
+                with self.assertRaisesRegex(SystemExit, "Another job is using the GPU"):
+                    evaluate_cli(args)
+            self.assertFalse((args.output / "manifest.json").exists())
+
     def test_oracle_uses_current_vla_reference_preserves_gripper_and_unloads(self):
-        gate = yaml.safe_load((ROOT / "insertion_gated_residual.yaml").read_text(encoding="utf-8"))["gate"]
+        gate = yaml.safe_load((PART4_CONFIG_DIR / "insertion_gated_residual.yaml").read_text(encoding="utf-8"))["gate"]
         env = Environment()
         score = RolloutScore(env, "left")
         base = np.array([.13, .18, .27, -.01, 1.10, .59, .031], dtype=np.float32)
@@ -138,7 +157,7 @@ class PipelineSmoke(unittest.TestCase):
         self.assertLess(reward(weights, before, after, np.zeros(6), np.full(6, BOUND), 16, "over_force"), 0)
 
     def test_insertion_gate_preserves_vla_commands_until_stable_approach(self):
-        config = yaml.safe_load((ROOT / "insertion_gated_residual.yaml").read_text(encoding="utf-8"))["gate"]
+        config = yaml.safe_load((PART4_CONFIG_DIR / "insertion_gated_residual.yaml").read_text(encoding="utf-8"))["gate"]
         controller = ResidualController(Actor(), config)
         pickup = np.array([-.45, .04, .50, 0, 1.03, .02, .03], dtype=np.float32)
         carry = np.array([.05, .08, .31, -.01, 1.16, .53, .03], dtype=np.float32)
@@ -242,7 +261,7 @@ class PipelineSmoke(unittest.TestCase):
         controller.reset()
         controller.act(state, state)
         self.assertEqual(actor.calls, 3)
-        gate = yaml.safe_load((ROOT / "insertion_gated_residual.yaml").read_text(encoding="utf-8"))["gate"]
+        gate = yaml.safe_load((PART4_CONFIG_DIR / "insertion_gated_residual.yaml").read_text(encoding="utf-8"))["gate"]
         config = {**CONFIG["residual"], "tcp": True, "history_offsets": [0, 4, 8, 12], "initial_log_std": -1.}
         agent = SAC(config)
         tcp = ResidualController(agent.actor, gate, config)
