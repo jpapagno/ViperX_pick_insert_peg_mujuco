@@ -295,6 +295,8 @@ def main():
     parser.add_argument("--voice", type=Path, help="mix a timestamp-aligned WAV or other audio")
     parser.add_argument("--voice-only", action="store_true", help="reuse the rendered silent MP4")
     parser.add_argument("--captions", type=Path, help="use a retimed SRT with replacement audio")
+    parser.add_argument("--output", type=Path, default=OUT / "submission.mp4",
+                        help="path to the final narrated MP4")
     args = parser.parse_args()
     if args.voice_only and (not args.voice or args.preview):
         parser.error("--voice-only requires --voice and a previously rendered silent MP4")
@@ -337,7 +339,7 @@ def main():
             contact_sheet(frames, shots, OUT / "contact_sheet.jpg")
         verify(silent, duration, False)
         voice, speech_end = narration(shots, duration, scratch, args.voice)
-        narrated = OUT / "submission.mp4"
+        narrated = args.output
         mux(silent, voice, narrated, args.captions or OUT / "subtitles.srt")
         verify(narrated, duration, True)
         print(f"Narration end: {speech_end:.2f} s")
