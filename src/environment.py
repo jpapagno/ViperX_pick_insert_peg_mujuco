@@ -1,5 +1,6 @@
 ﻿from pathlib import Path
 
+from collections import deque
 from collections.abc import Callable
 
 import mujoco
@@ -7,6 +8,7 @@ import numpy as np
 
 
 from robot import ARM_JOINTS
+from randomization import NOMINAL, SceneRandomizer
 
 
 class Environment:
@@ -23,10 +25,11 @@ class Environment:
         low, high = self._ctrl_low[-1], self._ctrl_high[-1]
         return float(np.clip((self.data.ctrl[self._actuators[-1]] - low) / (high - low), 0, 1))
 
-    def __init__(self):
+    def __init__(self, *, model=None):
         self.on_step: Callable[[], None] | None = None
+        self.before_action: Callable[[np.ndarray], None] | None = None
         scene = Path(__file__).resolve().parent / "scene" / "scene.xml"
-        self.model = mujoco.MjModel.from_xml_path(str(scene))
+        self.model = mujoco.MjModel.from_xml_path(str(scene)) if model is None else model
         self.data = mujoco.MjData(self.model)
         self._substeps = round(self.control_dt / self.model.opt.timestep)
         if self._substeps < 1 or not np.isclose(
@@ -46,13 +49,22 @@ class Environment:
             np.flatnonzero(self.model.geom_bodyid == self.model.body("fixture").id)
         )
         self._contact_wrench = np.empty(6)
+        self.randomizer = SceneRandomizer(self.model, self._fixture_geoms)
         self.reset()
 
-    def reset(self) -> dict:
+    def reset(self, scene=None) -> dict:
+        previous = getattr(self, "scene", NOMINAL)
+        self.scene = NOMINAL if scene is None else scene
+        if scene is not None or previous is not NOMINAL:
+            self.randomizer.apply(self.data, self.scene)
         mujoco.mj_resetDataKeyframe(self.model, self.data, self.model.key("home").id)
+        self.randomizer.reset_data(self.data, self.scene)
         mujoco.mj_forward(self.model, self.data)
         self.peak_contact_force_n = 0.0
         self.interval_peak_contact_force_n = 0.0
+        self.spiral_activated = False
+        self.grasp_failed = False
+        self._pending_targets = deque()
         return self._observation(0.0)
 
     def step(self, action: np.ndarray) -> dict:
@@ -62,13 +74,22 @@ class Environment:
             raise ValueError("Expected seven finite position targets.")
         if not 0 <= targets[-1] <= 1:
             raise ValueError("The gripper target must be between 0 (closed) and 1 (open).")
+        targets[:-1] = np.clip(targets[:-1], self._ctrl_low[:-1], self._ctrl_high[:-1])
+        if self.before_action is not None:
+            self.before_action(targets.astype(np.float32))
         targets[-1] = self._ctrl_low[-1] + targets[-1] * (
             self._ctrl_high[-1] - self._ctrl_low[-1]
         )
-        self.data.ctrl[self._actuators] = np.clip(targets, self._ctrl_low, self._ctrl_high)
+        latency = self.scene["action_latency_ms"] / 1000
+        if latency:
+            self._pending_targets.append((self.data.time + latency, targets))
+        else:
+            self.data.ctrl[self._actuators] = targets
 
         interval_peak = 0.0
         for _ in range(self._substeps):
+            while self._pending_targets and self._pending_targets[0][0] <= self.data.time + 1e-12:
+                self.data.ctrl[self._actuators] = self._pending_targets.popleft()[1]
             mujoco.mj_step(self.model, self.data)
             interval_peak = max(interval_peak, self._peg_fixture_normal_force())
         self.interval_peak_contact_force_n = interval_peak
@@ -91,15 +112,18 @@ class Environment:
                 total += self._contact_wrench[0]
         return total
 
-    def _observation(self, interval_peak: float) -> dict:
+    def joint_state(self) -> np.ndarray:
         state = self.data.qpos[self._state_indices].astype(np.float32)
         state[-1] = np.clip(
             (state[-1] - self._ctrl_low[-1]) / (self._ctrl_high[-1] - self._ctrl_low[-1]),
             0.0,
             1.0,
         )
+        return state
+
+    def _observation(self, interval_peak: float) -> dict:
         return {
-            "state": state,
+            "state": self.joint_state(),
             "time": self.data.time,
             "interval_peak_contact_force_n": interval_peak,
             "peak_contact_force_n": self.peak_contact_force_n,

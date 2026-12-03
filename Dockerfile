@@ -30,8 +30,32 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 
 WORKDIR /workspace
 
-COPY requirements.txt .
+COPY requirements.txt requirements-part2.txt requirements-part3.txt ./
+ARG INSTALL_PART2=false
+ARG INSTALL_PART3=false
 RUN pip3 install --no-cache-dir --upgrade pip && \
-    pip3 install --no-cache-dir -r requirements.txt
+    if [ "$INSTALL_PART3" = "true" ]; then \
+      pip3 install --no-cache-dir uv && \
+      uv venv --python 3.12 /opt/part3 && \
+      uv pip install --no-cache --python /opt/part3/bin/python --torch-backend cu128 \
+        -r requirements-part3.txt; \
+    elif [ "$INSTALL_PART2" = "true" ]; then \
+      apt-get update && apt-get install -y --no-install-recommends gcc libc6-dev && \
+      rm -rf /var/lib/apt/lists/* && \
+      pip3 install --no-cache-dir uv && \
+      uv venv --python 3.12 /opt/part2 && \
+      uv pip install --no-cache --python /opt/part2/bin/python --torch-backend cpu \
+        -r requirements-part2.txt && \
+      printf '#!/bin/sh\nexec /opt/part2/bin/python "$@"\n' > /usr/local/bin/part2-python && \
+      chmod +x /usr/local/bin/part2-python; \
+    else \
+      pip3 install --no-cache-dir -r requirements.txt; \
+    fi
+
+COPY sim_params.yaml train_config.yaml pipeline_config.yaml ./
+COPY docs/part3/evaluation_config.yaml ./docs/part3/
+COPY docs/part5/language_trials.yaml ./docs/part5/
+COPY docs/part6_variations.yaml ./docs/
+COPY src ./src
 
 CMD ["bash"]

@@ -1,0 +1,43 @@
+nominal:
+  radial_clearance_mm: {left: 1.0, middle: 0.5, right: 0.25}
+  peg_hole_friction: 0.5
+  peg_finger_friction: 0.8
+  peg_table_friction: 0.4
+  peg_mass_scale: 1.0
+  peg_start: {x_mm: 0, y_mm: 0}
+  fixture_pose: {x_mm: 0, y_mm: 0, yaw_deg: 0}
+  actuator: calibrated
+  arm_kp: [25, 76, 106, 35, 8, 7]
+  arm_damping: [2.86, 6.25, 8.15, 3.07, 1.18, 0.78]
+  gripper_kp: 14550
+  original_gripper_kp: 300
+  action_latency_ms: 0
+  lighting: {intensity: 1, azimuth_deg: 0, elevation_deg: 60, color_temp_K: 5500}
+  textures: {table: default, fixture: default, peg: default}
+  camera_offset:
+    front: {pos_mm: [0, 0, 0], rot_deg: [0, 0, 0]}
+    wrist: {pos_mm: [0, 0, 0], rot_deg: [0, 0, 0]}
+  distractors: []
+  timestep_s: 0.002
+  control_hz: 50
+  force_limit_n: 15
+  episode_timeout_s: 30
+  contact:
+    peg: {condim: 3, solref: [0.02, 1], solimp: [0.9, 0.95, 0.001, 0.5, 2]}
+    finger_pad: {condim: 4, solref: [0.01, 1], solimp: [2, 1, 0.01]}
+training:
+  physics:
+    peg_start: {x_mm: [-15, 15], y_mm: [-15, 15]}
+    fixture_pose: {x_mm: [-10, 10], y_mm: [-10, 10], yaw_deg: [-5, 5]}
+    peg_hole_friction: [0.4, 0.6]
+    peg_finger_friction: [0.7, 0.9]
+    peg_mass_scale: [0.8, 1.2]
+    arm_kp_scale: [0.9, 1.1]
+    arm_damping_scale: [0.9, 1.1]
+  visuals:
+    lighting: {intensity: [0.7, 1.3], azimuth_deg: [-180, 180], elevation_deg: [40, 80], color_temp_K: [4000, 7000]}
+    texture_counts: {table: 6, fixture: 5, peg: 5}
+    camera_offset:
+      front: {pos_mm: [[-10, 10], [-10, 10], [-10, 10]], rot_deg: [[-3, 3], [-3, 3], [-3, 3]]}
+      wrist: {pos_mm: [[-3, 3], [-3, 3], [-3, 3]], rot_deg: [[-2, 2], [-2, 2], [-2, 2]]}
+    distractor_count: [0, 3]

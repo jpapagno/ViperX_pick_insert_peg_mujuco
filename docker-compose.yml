@@ -4,6 +4,7 @@ services:
     container_name: mujoco_sim
     volumes:
       - ./src:/workspace/src
+      - ./sim_params.yaml:/workspace/sim_params.yaml:ro
     ports:
       - "127.0.0.1:6080:6080"
     # Xvfb display locks and sockets must be cleared on each container start.

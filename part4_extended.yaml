@@ -1,0 +1,12 @@
+screen_seconds: 480
+promotion_seconds: 420
+continuation_hours: 3
+episode_seconds_prior: 65
+final_report_reserve_seconds: 60
+presets:
+  E1: {description: audited simplified reward}
+  E2: {description: 10 Hz residual decisions, hold_steps: 5}
+  E3: {description: increased exploration, initial_log_std: -1.0}
+  E4: {description: TCP features and 240 ms history, tcp: true, history_offsets: [0, 4, 8, 12]}
+  E5: {description: one SAC update per transition, update_every: 1}
+  E6: {description: sustained insertion reward, insertion_bonus: 3.0, completion_bonus: 10.0}

@@ -1,0 +1,34 @@
+dataset: output/part2/training/dataset
+dataset_repo: local/viperx-peg-insertion
+output: output/part3
+seed: 214
+batch_size: 4
+effective_batch_size: 4
+workers: 2
+precision: bf16
+checkpoint_seconds: 1800
+log_steps: 10
+benchmark_warmup_steps: 10
+benchmark_measured_steps: 50
+benchmark_limit_seconds: 300
+part3_limit_seconds: 25200
+assignment_limit_seconds: 43200
+prior_part3_gpu_seconds: 0
+prior_other_training_gpu_seconds: 0
+allocator_limit_mib: 7168
+experiment_limit_mib: 7680
+policy:
+  n_obs_steps: 1
+  chunk_size: 50
+  n_action_steps: 10
+  max_state_dim: 32
+  max_action_dim: 32
+  num_steps: 10
+  freeze_vision_encoder: true
+  train_expert_only: true
+  train_state_proj: true
+  optimizer_lr: 0.0001
+  scheduler_warmup_steps: 500
+  scheduler_decay_steps: 30000
+  adapt_to_pi_aloha: false
+  use_delta_joint_actions_aloha: false

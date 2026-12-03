@@ -1,0 +1,13 @@
+variations:
+  - name: paired-left
+    seed: 214
+    target_hole: left
+    task_string: Insert the peg into the left hole.
+  - name: paired-middle
+    seed: 214
+    target_hole: middle
+    task_string: Insert the peg into the middle hole.
+  - name: paired-right
+    seed: 214
+    target_hole: right
+    task_string: Insert the peg into the right hole.

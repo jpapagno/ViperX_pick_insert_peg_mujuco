@@ -49,8 +49,8 @@
       </default>  
       <default class="finger">
         <joint type="slide" armature="0.251" damping="10"/>
-        <!-- CHANGE: original menagerie kp: 300. Fit for approximately 12 N per jaw on the nominal peg. -->
-        <position ctrlrange="0.021 0.057" kp="9740"/>
+        <!-- CHANGE: original menagerie kp: 300. Measured 12 N per jaw at the nominal 30 mm exposed-length grasp. -->
+        <position ctrlrange="0.021 0.057" kp="14550"/>
         <default class="left_finger">
           <joint range="0.021 0.057"/>
         </default>

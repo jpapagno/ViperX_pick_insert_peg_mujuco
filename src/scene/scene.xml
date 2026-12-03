@@ -8,13 +8,14 @@
   </visual>
 
   <default>
-    <!-- Priority gives fixture and table friction precedence over the peg, and the peg over finger pads. -->
+    <!-- The fixture, table and finger pads have higher contact priority than the peg. -->
     <default class="task_marker">
       <site size="0.001" rgba="0 0 0 0" group="5"/>
     </default>
   </default>
 
   <include file="fixture.xml"/>
+  <include file="visual_variants.xml"/>
 
   <worldbody>
     <light name="key" pos="0.6 0 1.03923" dir="-0.5 0 -0.8660254" directional="true" diffuse="0.8 0.8 0.8"/>

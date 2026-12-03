@@ -7,7 +7,7 @@ import numpy as np
 
 from feedback_probe import run
 from robot import ARM_JOINTS
-import right_demonstrator as controller
+import demonstrator as controller
 
 solve = controller.compute_ik
 samples = []

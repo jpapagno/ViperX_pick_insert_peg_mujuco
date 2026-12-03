@@ -1,0 +1,59 @@
+# Held-out seed namespace. Part 2 training uses the low 63 bits only.
+variations:
+  - {name: Nominal, seed: 9223372036854875808}
+  - name: Clearance
+    seed: 9223372036854875908
+    radial_clearance_mm: &clearance {left: [0.75, 1.30], middle: [0.30, 0.75], right: [0.15, 0.40]}
+  - name: Friction
+    seed: 9223372036854876008
+    peg_hole_friction: &hole_friction [0.32, 0.70]
+    peg_finger_friction: &finger_friction [0.60, 1.00]
+  - name: Mass
+    seed: 9223372036854876108
+    peg_mass_scale: &mass [0.65, 1.40]
+  - name: Peg start
+    seed: 9223372036854876208
+    peg_start: &peg {x_mm: [-20, 20], y_mm: [-20, 20]}
+  - name: Fixture pose
+    seed: 9223372036854876308
+    fixture_pose: &fixture {x_mm: [-15, 15], y_mm: [-15, 15], yaw_deg: [-8, 8]}
+  - name: Latency
+    seed: 9223372036854876408
+    action_latency_ms: &latency [5, 60]
+  # - name: Actuators
+  #   seed: 9223372036854876508
+  #   scene_slot: 7
+  #   pending: Part 7 original and real-arm calibrated actuator models are unavailable
+  # Keep the original scene IDs for the remaining matched trials.
+  - name: Lighting
+    seed: 9223372036854876608
+    scene_slot: 8
+    lighting: &lighting {intensity: [0.55, 1.45], azimuth_deg: [-180, 180], elevation_deg: [30, 86], color_temp_K: [3500, 7800]}
+  - name: Textures
+    seed: 9223372036854876708
+    scene_slot: 9
+    balanced_textures: &textures {table: 6, fixture: 5, peg: 5}
+  - name: Camera pose
+    seed: 9223372036854876808
+    scene_slot: 10
+    camera_offset: &camera
+      front: {pos_mm: [[-15, 15], [-15, 15], [-15, 15]], rot_deg: [[-5, 5], [-5, 5], [-5, 5]]}
+      wrist: {pos_mm: [[-5, 5], [-5, 5], [-5, 5]], rot_deg: [[-3, 3], [-3, 3], [-3, 3]]}
+  - name: Distractors
+    seed: 9223372036854876908
+    scene_slot: 11
+    balanced_distractors: &distractors {counts: [1, 2, 3], x_mm: [130, 650], abs_y_mm: [262, 365]}
+  - name: Combined
+    seed: 9223372036854877008
+    scene_slot: 12
+    radial_clearance_mm: *clearance
+    peg_hole_friction: *hole_friction
+    peg_finger_friction: *finger_friction
+    peg_mass_scale: *mass
+    peg_start: *peg
+    fixture_pose: *fixture
+    action_latency_ms: *latency
+    lighting: *lighting
+    balanced_textures: *textures
+    camera_offset: *camera
+    balanced_distractors: *distractors

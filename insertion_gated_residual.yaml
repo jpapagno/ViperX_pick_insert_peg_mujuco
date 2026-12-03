@@ -1,0 +1,14 @@
+name: insertion_gated_residual
+gate:
+  closed_gripper: 0.20
+  carry_height_m: 0.092
+  min_x_m: 0.365
+  max_x_m: 0.419
+  max_abs_y_m: 0.076
+  max_z_m: 0.089
+  max_xy_speed_m_s: 0.035
+  enable_steps: 10
+  recovery_min_x_m: 0.33
+  recovery_max_abs_y_m: 0.10
+  recovery_max_z_m: 0.135
+  release_steps: 15

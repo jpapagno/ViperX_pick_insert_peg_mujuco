@@ -1,0 +1,44 @@
+<mujoco>
+  <asset>
+    <texture name="table_0" type="2d" file="../../textures/table_0.png"/>
+    <material name="table_0" texture="table_0" texrepeat="7 6" texuniform="false" specular="0.16" shininess="0.25"/>
+    <texture name="table_1" type="2d" file="../../textures/table_1.png"/>
+    <material name="table_1" texture="table_1" texrepeat="7 6" texuniform="false" specular="0.16" shininess="0.25"/>
+    <texture name="table_2" type="2d" file="../../textures/table_2.png"/>
+    <material name="table_2" texture="table_2" texrepeat="7 6" texuniform="false" specular="0.16" shininess="0.25"/>
+    <texture name="table_3" type="2d" file="../../textures/table_3.png"/>
+    <material name="table_3" texture="table_3" texrepeat="7 6" texuniform="false" specular="0.16" shininess="0.25"/>
+    <texture name="table_4" type="2d" file="../../textures/table_4.png"/>
+    <material name="table_4" texture="table_4" texrepeat="7 6" texuniform="false" specular="0.16" shininess="0.25"/>
+    <texture name="table_5" type="2d" file="../../textures/table_5.png"/>
+    <material name="table_5" texture="table_5" texrepeat="7 6" texuniform="false" specular="0.16" shininess="0.25"/>
+    <texture name="fixture_0" type="2d" file="../../textures/fixture_0.png"/>
+    <material name="fixture_0" texture="fixture_0" texrepeat="2 2" texuniform="false" specular="0.16" shininess="0.25"/>
+    <texture name="fixture_1" type="2d" file="../../textures/fixture_1.png"/>
+    <material name="fixture_1" texture="fixture_1" texrepeat="2 2" texuniform="false" specular="0.16" shininess="0.25"/>
+    <texture name="fixture_2" type="2d" file="../../textures/fixture_2.png"/>
+    <material name="fixture_2" texture="fixture_2" texrepeat="2 2" texuniform="false" specular="0.16" shininess="0.25"/>
+    <texture name="fixture_3" type="2d" file="../../textures/fixture_3.png"/>
+    <material name="fixture_3" texture="fixture_3" texrepeat="2 2" texuniform="false" specular="0.16" shininess="0.25"/>
+    <texture name="fixture_4" type="2d" file="../../textures/fixture_4.png"/>
+    <material name="fixture_4" texture="fixture_4" texrepeat="2 2" texuniform="false" specular="0.16" shininess="0.25"/>
+    <texture name="peg_0" type="2d" file="../../textures/peg_0.png"/>
+    <material name="peg_0" texture="peg_0" texrepeat="1 2" texuniform="false" specular="0.16" shininess="0.25"/>
+    <texture name="peg_1" type="2d" file="../../textures/peg_1.png"/>
+    <material name="peg_1" texture="peg_1" texrepeat="1 2" texuniform="false" specular="0.16" shininess="0.25"/>
+    <texture name="peg_2" type="2d" file="../../textures/peg_2.png"/>
+    <material name="peg_2" texture="peg_2" texrepeat="1 2" texuniform="false" specular="0.16" shininess="0.25"/>
+    <texture name="peg_3" type="2d" file="../../textures/peg_3.png"/>
+    <material name="peg_3" texture="peg_3" texrepeat="1 2" texuniform="false" specular="0.16" shininess="0.25"/>
+    <texture name="peg_4" type="2d" file="../../textures/peg_4.png"/>
+    <material name="peg_4" texture="peg_4" texrepeat="1 2" texuniform="false" specular="0.16" shininess="0.25"/>
+  </asset>
+  <worldbody>
+    <geom name="distractor_0" type="box" pos="0.1 0.3 0.014" size="0.023 0.018 0.014"
+          contype="0" conaffinity="0" rgba="0 0 0 0"/>
+    <geom name="distractor_1" type="cylinder" pos="0.1 0.3 0.012" size="0.020 0.012"
+          contype="0" conaffinity="0" rgba="0 0 0 0"/>
+    <geom name="distractor_2" type="box" pos="0.1 0.3 0.008" size="0.027 0.014 0.008"
+          contype="0" conaffinity="0" rgba="0 0 0 0"/>
+  </worldbody>
+</mujoco>

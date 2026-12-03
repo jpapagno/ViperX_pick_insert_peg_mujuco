@@ -1,0 +1,15 @@
+name: insertion_gated_simple_reward
+gamma: 0.999
+reward:
+  approach: 20.0
+  depth: 250.0
+  soft_force_threshold_N: 3.0
+  soft_force: 0.1
+  magnitude: 0.0005
+  insertion_bonus: 10.0
+  terminal:
+    success: 0.0
+    over_force: -10.0
+    dropped: -10.0
+    wrong_hole: -10.0
+    timeout: -2.0

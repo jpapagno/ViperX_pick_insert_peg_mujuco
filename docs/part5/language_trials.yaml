@@ -1,0 +1,139 @@
+# All prompts share the same seeds and scene settings.
+variations:
+  - name: in-domain-1-left
+    target_hole: left
+    task_string: Insert the peg into the left hole.
+    seed: &seed 75025001
+    peg_start: &peg_jitter {x_mm: [-0.25, 0.25], y_mm: [-0.25, 0.25]}
+  - name: in-domain-1-middle
+    target_hole: middle
+    task_string: Insert the peg into the middle hole.
+    seed: *seed
+    peg_start: *peg_jitter
+  - name: in-domain-1-right
+    target_hole: right
+    task_string: Insert the peg into the right hole.
+    seed: *seed
+    peg_start: *peg_jitter
+  - name: in-domain-2-left
+    target_hole: left
+    task_string: Place the peg in the left hole.
+    seed: *seed
+    peg_start: *peg_jitter
+  - name: in-domain-2-middle
+    target_hole: middle
+    task_string: Place the peg in the middle hole.
+    seed: *seed
+    peg_start: *peg_jitter
+  - name: in-domain-2-right
+    target_hole: right
+    task_string: Place the peg in the right hole.
+    seed: *seed
+    peg_start: *peg_jitter
+  - name: in-domain-3-left
+    target_hole: left
+    task_string: Insert the peg in the hole on the left.
+    seed: *seed
+    peg_start: *peg_jitter
+  - name: in-domain-3-middle
+    target_hole: middle
+    task_string: Insert the peg in the hole in the middle.
+    seed: *seed
+    peg_start: *peg_jitter
+  - name: in-domain-3-right
+    target_hole: right
+    task_string: Insert the peg in the hole on the right.
+    seed: *seed
+    peg_start: *peg_jitter
+
+  - name: out-of-domain-1-left
+    target_hole: left
+    task_string: Fit the pin into the leftmost opening.
+    seed: *seed
+    peg_start: *peg_jitter
+  - name: out-of-domain-1-middle
+    target_hole: middle
+    task_string: Fit the pin into the central opening.
+    seed: *seed
+    peg_start: *peg_jitter
+  - name: out-of-domain-1-right
+    target_hole: right
+    task_string: Fit the pin into the rightmost opening.
+    seed: *seed
+    peg_start: *peg_jitter
+  - name: out-of-domain-2-left
+    target_hole: left
+    task_string: The hole to the left is where the peg should go.
+    seed: *seed
+    peg_start: *peg_jitter
+  - name: out-of-domain-2-middle
+    target_hole: middle
+    task_string: The hole at the center is where the peg should go.
+    seed: *seed
+    peg_start: *peg_jitter
+  - name: out-of-domain-2-right
+    target_hole: right
+    task_string: The hole to the right is where the peg should go.
+    seed: *seed
+    peg_start: *peg_jitter
+  - name: out-of-domain-3-left
+    target_hole: left
+    task_string: Could you slide the peg down into the opening at the left end?
+    seed: *seed
+    peg_start: *peg_jitter
+  - name: out-of-domain-3-middle
+    target_hole: middle
+    task_string: Could you slide the peg down into the opening at the midpoint of the row?
+    seed: *seed
+    peg_start: *peg_jitter
+  - name: out-of-domain-3-right
+    target_hole: right
+    task_string: Could you slide the peg down into the opening at the right end?
+    seed: *seed
+    peg_start: *peg_jitter
+
+  - name: really-out-of-domain-1-left
+    target_hole: left
+    task_string: Number the three openings from left to right, starting at one. Seat the round pin in opening one.
+    seed: *seed
+    peg_start: *peg_jitter
+  - name: really-out-of-domain-1-middle
+    target_hole: middle
+    task_string: Number the three openings from left to right, starting at one. Seat the round pin in opening two.
+    seed: *seed
+    peg_start: *peg_jitter
+  - name: really-out-of-domain-1-right
+    target_hole: right
+    task_string: Number the three openings from left to right, starting at one. Seat the round pin in opening three.
+    seed: *seed
+    peg_start: *peg_jitter
+  - name: really-out-of-domain-2-left
+    target_hole: left
+    task_string: Count from the right edge of the row. The round pin goes all the way into the third opening you count.
+    seed: *seed
+    peg_start: *peg_jitter
+  - name: really-out-of-domain-2-middle
+    target_hole: middle
+    task_string: Count from the right edge of the row. The round pin goes all the way into the second opening you count.
+    seed: *seed
+    peg_start: *peg_jitter
+  - name: really-out-of-domain-2-right
+    target_hole: right
+    task_string: Count from the right edge of the row. The round pin goes all the way into the first opening you count.
+    seed: *seed
+    peg_start: *peg_jitter
+  - name: really-out-of-domain-3-left
+    target_hole: left
+    task_string: Leave the middle and right openings empty. Seat the round pin in the only opening remaining.
+    seed: *seed
+    peg_start: *peg_jitter
+  - name: really-out-of-domain-3-middle
+    target_hole: middle
+    task_string: Leave the left and right openings empty. Seat the round pin in the only opening remaining.
+    seed: *seed
+    peg_start: *peg_jitter
+  - name: really-out-of-domain-3-right
+    target_hole: right
+    task_string: Leave the left and middle openings empty. Seat the round pin in the only opening remaining.
+    seed: *seed
+    peg_start: *peg_jitter

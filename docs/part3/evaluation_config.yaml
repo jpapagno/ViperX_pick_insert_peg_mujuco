@@ -1,0 +1,5 @@
+episodes_per_hole: 5
+seed: 73021001
+nominal_peg_jitter_mm: 0.25
+gpu_budget_seconds: 900
+initial_checkpoints: ['00011925', '00024898']
