@@ -1,0 +1,36 @@
+{
+  "status": "complete",
+  "updated": "2026-12-05T07:58:39.439007+00:00",
+  "suites": {
+    "part6": {
+      "planned": 280,
+      "recorded": 280,
+      "execution_errors": 0,
+      "scored": 280,
+      "remaining": 0,
+      "reused": 20,
+      "official_successes": 1,
+      "correct_approaches": 228
+    },
+    "instruction_conditioning": {
+      "planned": 30,
+      "recorded": 30,
+      "execution_errors": 0,
+      "scored": 30,
+      "remaining": 0,
+      "reused": 0,
+      "official_successes": 0,
+      "correct_approaches": 30
+    },
+    "part5": {
+      "planned": 90,
+      "recorded": 90,
+      "execution_errors": 0,
+      "scored": 90,
+      "remaining": 0,
+      "reused": 15,
+      "official_successes": 0,
+      "correct_approaches": 36
+    }
+  }
+}

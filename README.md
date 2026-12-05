@@ -100,9 +100,9 @@ The [engineering report](docs/eng_report/cleaned_up.md) covers the project decis
 
 **Nominal evaluation.** All 20 trials retained the peg and approached the instructed hole within 10 mm. Nineteen approached within 5 mm, 16 within 2 mm, and five reached at least 2 mm of entry. There was one force violation and **0/20 official insertion successes**. The official rule requires at least 20 mm of insertion in the instructed hole within 30 seconds, no wrong-hole insertion, and a whole-episode peak peg–fixture force of 15 N or less.
 
-**Submission evaluation.** The completed nominal trials are part of the 280-episode robustness suite. The matched-scene conditioning and wording suites plan 30 and 90 episodes, respectively. The nominal results above are from the completed nominal cohort. For the latest scored counts, per-condition tables, exact prompts, and plot links, open the [generated evaluation report](output/submission_evaluations/combined_summary.md) in a checkout with the run outputs. The report and progress files are generated locally under the Git-ignored `output/` directory.
+**Submission evaluation.** The [submission evaluation report](docs/reports/submission_evaluation/combined_summary.md) covers 280 robustness episodes, 30 matched-scene instruction-conditioning episodes, and 90 held-out wording episodes. It includes per-condition results, exact prompts, plots, and episode-level data. The robustness suite includes the 20 nominal trials summarized above.
 
-Read current progress from the repository root.
+Read progress for a local evaluation run from the repository root.
 
 ```powershell
 Get-Content output/submission_evaluations/progress.json

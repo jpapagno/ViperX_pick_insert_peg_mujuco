@@ -122,8 +122,9 @@ def render_video(env, renderer, options, directory, row, trace, remaining):
             draw = ImageDraw.Draw(frame)
             draw.rectangle((0, 0, 640, 48), fill="black")
             verdict = "SUCCESS" if row["success"] else f"FAILURE: {row['failure_mode']}"
-            horizon = row['execution_horizon']
-            draw.text((8, 7), f"{row['checkpoint']} | h={horizon} | {row['target_hole']} | {verdict}", fill="white")
+            horizon = row.get("execution_horizon")
+            horizon_label = f" | h={horizon}" if horizon is not None else ""
+            draw.text((8, 7), f"{row['checkpoint']}{horizon_label} | {row['target_hole']} | {verdict}", fill="white")
             detail = (f" | XY {alignment[0]:.2f} mm | Tilt {alignment[1]:.1f} deg"
                       if alignment else "")
             if len(alignment) == 3:
